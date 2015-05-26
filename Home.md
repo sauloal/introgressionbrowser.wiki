@@ -40,15 +40,15 @@
 *   [Extraction](#extraction)
 *   [Database creation](#database-creation)
 
-<a id="Introduction"></a>
 
 # Introduction
+[up](#introgression-browser)
 
 See **[Paper](http://doi.org/10.1111/tpj.12800)**[![](https://travis-ci.org/sauloal/introgressionbrowser.svg?branch=master)](https://travis-ci.org/sauloal/introgressionbrowser)
 
-<a id="GetData"></a>
 
 # Get Data
+[up](#introgression-browser)
 
 iBrowser can be downloaded as an self contained ([Virtual Box](https://www.virtualbox.org/wiki/Downloads)) virtual machine using [BitTorrent Sync](http://www.getsync.com/download) and this read-only key: [key](https://link.getsync.com/#f=ibrowser&sz=82E7&t=1&s=XRURISNZSGEFA5UC4YXOOGXVU3UPT5RW&i=CURLOZOC2WCBLKTMEAFXUGIKKXMLHZAGW&v=2.0) (860Mb). A manual can be found [here](virtualization/vbox/)
 
@@ -85,9 +85,8 @@ The data consists of:
 </pre>
 
 
-<a id="Interface"></a>
-
 # Interface
+[up](#introgression-browser)
 
 The Web User Interface (Web UI) works in **Chrome** 37+ and **Firefox** 33+. The UI behaviour in **iExplorer** is erratic and therefore we discourage the use of this web browser. We haven't tested **Opera** and **Safari** web browsers, feedback is welcome.[
 
@@ -99,13 +98,11 @@ click to enlarge
 
 ](https://raw.githubusercontent.com/sauloal/introgressionbrowser/master/static/images/manual.png)
 
-<a id="Installation"></a>
-
 # Installation
-
-<a id="Docker"></a>
+[up](#introgression-browser)
 
 ## Docker
+[up](#introgression-browser)
 
 for standalone:
 
@@ -138,13 +135,14 @@ Open your browser at 127.0.0.1:10000
  replace 127.0.0.1 for 0.0.0.0 in the command line if you want others in your network to be able to access your iBrowser instance.
  replace the -it for -d to run in the background
 
-<a id="VirtualMachine"></a>
+
 
 ## Virtual Machine
+[up](#introgression-browser)
 
-<a id="VirtualBox"></a>
 
 ### VirtualBox
+[up](#introgression-browser)
 
 The virtual machine should run automatically.
  The only procedure is to share your data folder (in your host computer) as "DATA". A step-by-step manual can be found [here](virtualization/vbox/).
@@ -160,12 +158,10 @@ umount vbox
 edit /etc/fstab adding
   data /media/data vboxsf re 0 0
 mount -a
-ls /media/data
-</pre>
-
-<a id="VMWare"></a>
+ls /media/data</pre>
 
 ### VMWare
+[up](#introgression-browser)
 
 currently there's a bug in vmware which doesn't allows for the mounting of shared folders. **For this reason vmware is not currently supported**
 
@@ -179,29 +175,25 @@ cd vmware-tools-distrib
 ./vmware-install.pl -d
 cd ../..
 rm -rf vm
-ls /mnt/hgfs/data
-</pre>
+ls /mnt/hgfs/data</pre>
 
 
-
-<a id="Manually"></a>
 
 ## Manually
-
-<a id="Gettingthecode"></a>
+[up](#introgression-browser)
 
 ### Getting the code
+[up](#introgression-browser)
 
 Clone or download Introgression Browser.
 
-<pre>git clone https://github.com/sauloal/introgressionbrowser
-</pre>
+<pre>git clone https://github.com/sauloal/introgressionbrowser</pre>
 
 
 
-<a id="Globaldependencies"></a>
 
 ### Global dependencies
+[up](#introgression-browser)
 
 Install Linux dependencies:
 
@@ -212,8 +204,7 @@ Install Linux dependencies:
 
 apt-get install -y -f python-setuptools python-dev python-numpy python-scipy                    \
                       python-matplotlib python-pandas python-sympy python-pip python-imaging    \
-                      python-numpy pylint
-</pre>
+                      python-numpy pylint</pre>
 
 Install python dependencies:
 
@@ -237,23 +228,19 @@ easy_install --user Image
 easy_install --user numpy
 easy_install --user scipy
 easy_install --user matplotlib
-easy_install --user MySQL-python
-</pre>
+easy_install --user MySQL-python</pre>
 
 Install pypy (Optional, but speeds up analysis)
 
 
 
 
-
-<a id="RunningServer"></a>
-
 # Running Server
+[up](#introgression-browser)
 
 Copy config.template to your data directory:
 
-<pre>cp config.template [PATH TO DATA FOLDER]/config.py
-</pre>
+<pre>cp config.template [PATH TO DATA FOLDER]/config.py</pre>
 
 Edit config.py to configure:
 
@@ -274,13 +261,11 @@ librepaths = [
     '/favicon.ico'
 ]
 
-DEBUG                     = False
-</pre>
+DEBUG                     = False</pre>
 
 Initialize iBrowser by running:
 
-<pre>./ibrowser.py [PATH TO DATA FOLDER] init
-</pre>
+<pre>./ibrowser.py [PATH TO DATA FOLDER] init</pre>
 
 This will
 
@@ -295,87 +280,74 @@ This will
 *   <span class="strong">(ADVISED)</span> Change admin password (otherwise default admin:admin will be created) by running:
 
 <pre>./ibrowser.py [PATH TO DATA FOLDER] deluser admin
-./ibrowser.py [PATH TO DATA FOLDER] adduser admin [DESIRED PASSWORD]
-</pre>
+./ibrowser.py [PATH TO DATA FOLDER] adduser admin [DESIRED PASSWORD]</pre>
 
 *   Optional
 
 *   (Default: 2048) Change RSA key size by editing [PATH TO DATA FOLDER]/config.keylen
 
-<pre>echo 2048 > [PATH TO DATA FOLDER]/config.keylen
-</pre>
+<pre>echo 2048 > [PATH TO DATA FOLDER]/config.keylen</pre>
 
 *   Clean all config by running:
 
-<pre>./ibrowser.py [PATH TO DATA FOLDER] clean
-</pre>
+<pre>./ibrowser.py [PATH TO DATA FOLDER] clean</pre>
 
 *   Create users manually by running (can be perfomed in the UI):
 
-<pre>./ibrowser.py [PATH TO DATA FOLDER] adduser [USER] [DESIRED PASSWORD]
-</pre>
+<pre>./ibrowser.py [PATH TO DATA FOLDER] adduser [USER] [DESIRED PASSWORD]</pre>
 
 *   Delete users manually by running (can be perfomed in the UI):
 
-<pre>./ibrowser.py [PATH TO DATA FOLDER] deluser [USER]
-</pre>
+<pre>./ibrowser.py [PATH TO DATA FOLDER] deluser [USER]</pre>
 
 *   List users by running (can be perfomed in the UI):
 
-<pre>./ibrowser.py [PATH TO DATA FOLDER] listusers
-</pre>
+<pre>./ibrowser.py [PATH TO DATA FOLDER] listusers</pre>
 
 Run ibrowser.py
 
-<pre>./ibrowser.py [PATH TO DATA FOLDER]
-</pre>
+<pre>./ibrowser.py [PATH TO DATA FOLDER]</pre>
 
 
-
-<a id="RunningCalculations"></a>
 
 # Running Calculations
+[up](#introgression-browser)
 
-<a id="General"></a>
 
 ## General
+[up](#introgression-browser)
 
 This set of scripts takes as input a series of Variant Call Files (VCF) of species mapped against a single reference. After a series of conversions, all homozigous Single Nucleotide Polymorphisms (SNP) are extracted while ignoring heterozigous SNPS (hetSNP), Multiple Nucleotide Polymorphisms (MNP) and Insertion/Deletion events (InDel). For each individual, the reference's nucleotide will be assigned unless a SNP is presented. If any individual has a MNP, hetSNP or InDel at a given position, this position is skipped entirely. A General Feature Format (GFF) describing coordinates is used to split the genome into segments. Those segments can be genes, even sized fragments (10kb, 50kb, etc) or particular segments of interest as long as the coordinates are the same as the VCF files. A auxiliary script is provided to generate evenly sized segments. For each selected segment a fasta file will be generated and FastTree will create a distance matrix and a Newick Tree. After all data has been processed, the three files (fasta, matrix and newick) will be read and converted to a database. The webserver scripts will read and serve the data to a web browser. There are three scripts, a main script serves the data and two auxiliary servers to perform on-the-fly clustering and image conversion (from SVG to PNG).
 
-<a id="InputData"></a>
 
 ## Input Data
+[up](#introgression-browser)
 
 Enter the introgression browser folder
 
-<pre>cd ~/introgressionbrowser/
-                  </pre>
+<pre>cd ~/introgressionbrowser/</pre>
 
 If in a VM, check if your files were correctly shared by virtual box.
 
-<pre>ls data
-                  </pre>
+<pre>ls data</pre>
 
 if you don't see your files, there's a mistake in the VM configuration. If you see you data, you can proceed. Enter the data folder. The folder structure should be as follows:
 
 <pre>~/introgressionbrowser/
 ~/introgressionbrowser/data/
 ~/introgressionbrowser/data/analysis/
-~/introgressionbrowser/​data/analysis/input/
-                  </pre>
+~/introgressionbrowser/​data/analysis/input/</pre>
 
 Inside the **data/analysis** folder, create a symlink to the executables:
 
 <pre>cd data/analysis
-ln -s ../../vcfmerger .
-                  </pre>
+ln -s ../../vcfmerger .</pre>
 
 add all your VCF files inside **input** folder. add your reference fasta file in the base folder. create a **TAB** delimited file containing the name of your input files **(\t stands for TAB)**:
 
 <pre>1\tinput/file1.vcf.gz\tspecies 1
 1\tinput/file2.vcf.gz\tspecies 2
-1\tinput/file2.vcf.gz\tspecies 2
-                  </pre>
+1\tinput/file2.vcf.gz\tspecies 2</pre>
 
 the folder structure should resemble:
 
@@ -383,57 +355,45 @@ the folder structure should resemble:
 ~/introgressionbrowser/data/analysis/input/file1.vcf.gz
 ~/introgressionbrowser/data/analysis/input/file2.vcf.gz
 ~/introgressionbrowser/data/analysis/input/file2.vcf.gz
-~/introgressionbrowser/data/analysis/analysis.csv
-                  </pre>
+~/introgressionbrowser/data/analysis/analysis.csv</pre>
 
 Now you can run:
 
-<pre>vcfmerger/aux/gen_makefile.py
-                  </pre>
+<pre>vcfmerger/aux/gen_makefile.py</pre>
 
 This will generate a makefile for you project (follow one of the examples in the manual) To run the analysis:
 
-<pre>make
-                  </pre>
+<pre>make</pre>
 
 It will generate a database output:
 
-<pre>~/introgressionbrowser/data/analysis/analysis.sqlite
-                  </pre>
+<pre>~/introgressionbrowser/data/analysis/analysis.sqlite</pre>
 
 Now create a link to the **data** folder:
 
 <pre>cd ~/introgressionbrowser/data
-ln -s analysis/analysis.sqlite .
-                  </pre>
+ln -s analysis/analysis.sqlite .</pre>
 
 restart ibrowser: If inside a VM, you can restart ibrowser:
 
-<pre>~/introgressionbrowser/restart.sh
-                  </pre>
+<pre>~/introgressionbrowser/restart.sh</pre>
 
 Or restart the VM:
 
-<pre>sudo shutdown -r now
-                  </pre>
+<pre>sudo shutdown -r now</pre>
 
 If not inside a VM, you can restart ibrowser:
 
 <pre>cd ~/introgressionbrowser/
 pgrep -f ibrowser.py | xargs kill
-pythob ibrowser.py data/
-                  </pre>
+pythob ibrowser.py data/</pre>
 
-
-
-<a id="Run"></a>
 
 ## Run
-
-<a id="Automatically"></a>
+[up](#introgression-browser)
 
 ### Automatically
-
+[up](#introgression-browser)
 
 
 <pre>
@@ -600,62 +560,73 @@ pythob ibrowser.py data/
 </pre>
 
 #### examples of how to run gen_makefile.py can be found at vcfmerger/aux/gen_makefile.py.examples
+[up](#introgression-browser)
 
 ##### Arabidopsis 50Kbp
+[up](#introgression-browser)
 
 <pre>./vcfmerger/aux/gen_makefile.py --input arabidopsis.csv         --infasta TAIR10.fasta                                     --size 50000 --project arabidopsis_50k              --no-pickle --cluster-no-svg --smart_threads 25 --cluster-threads 5 --excluded-chrom chloroplast --excluded-chrom mitochondria --cluster-no-cols
 make -f makefile_arabidopsis_50k
 </pre>
 
 ##### Tomato 10Kbp
+[up](#introgression-browser)
 
 <pre>./vcfmerger/aux/gen_makefile.py --input short2.lst --infasta S_lycopersicum_chromosomes.2.40.fa --size 10000               --project tom84_10k               --no-pickle --cluster-no-svg --smart_threads 25 --cluster-threads 5 --cluster-no-cols
 make -f makefile_tom84_10k
 </pre>
 
 ##### Tomato 50Kbp
+[up](#introgression-browser)
 
 <pre>./vcfmerger/aux/gen_makefile.py --input short2.lst --infasta S_lycopersicum_chromosomes.2.40.fa --size 50000               --project tom84_50k               --no-pickle --cluster-no-svg --smart_threads 25 --cluster-threads 5 --cluster-no-cols
 make -f makefile_tom84_50k
 </pre>
 
 ##### Tomato Genes given a gff file containing only gene coordinates
+[up](#introgression-browser)
 
 <pre>./vcfmerger/aux/gen_makefile.py --input short2.lst --filter-gff ITAG2.3_gene_models.gff3.gene.gff3                         --project tom84_genes             --no-pickle --cluster-no-svg --smart_threads 25 --cluster-threads 5 --cluster-no-cols
 make -f makefile_tom84_genes
 </pre>
 
 ##### Tomato 10Kbp - Introgressed fragment giving a gff containing only the desired coordinated
+[up](#introgression-browser)
 
 <pre>./vcfmerger/aux/gen_makefile.py --input short2.lst --filter-gff S_lycopersicum_chromosomes.2.40.fa_10000_introgression.gff --project tom84_10k_introgression --no-pickle --cluster-no-svg --smart_threads 25 --cluster-threads 5 --cluster-no-cols
 make -f makefile_tom84_10k_introgression
 </pre>
 
 ##### RIL 50kbp
+[up](#introgression-browser)
 
 <pre>./vcfmerger/aux/gen_makefile.py --input RIL.lst --filter-gff S_lycopersicum_chromosomes.2.40.fa_50000.gff   --project RIL_50k                        --no-pickle --cluster-no-svg --smart_threads 25 --cluster-threads 5 --cluster-no-cols
 make -f makefile_RIL_50k
 </pre>
 
 ##### RIL 50kbp with RIL mode activated
+[up](#introgression-browser)
 
 <pre>./vcfmerger/aux/gen_makefile.py --input RIL.lst --filter-gff S_lycopersicum_chromosomes.2.40.fa_50000.gff   --project RIL_50k_mode_ril               --no-pickle --cluster-no-svg --smart_threads 25 --cluster-threads 5 --concat-RIL --cluster-no-cols
 make -f makefile_RIL_50k_mode_ril
 </pre>
 
 ##### RIL 50kbp with RIL mode activated and greedy correction
+[up](#introgression-browser)
 
 <pre>./vcfmerger/aux/gen_makefile.py --input RIL.lst --filter-gff S_lycopersicum_chromosomes.2.40.fa_50000.gff   --project RIL_50k_mode_ril_greedy        --no-pickle --cluster-no-svg --smart_threads 25 --cluster-threads 5 --concat-RIL --concat-RIL-greedy --cluster-no-cols
 make -f makefile_RIL_50k_mode_ril_greedy
 </pre>
 
 ##### RIL 50kbp with RIL mode activated and deletion of bad regions
+[up](#introgression-browser)
 
 <pre>./vcfmerger/aux/gen_makefile.py --input RIL.lst --filter-gff S_lycopersicum_chromosomes.2.40.fa_50000.gff   --project RIL_50k_mode_ril_delete        --no-pickle --cluster-no-svg --smart_threads 25 --cluster-threads 5 --concat-RIL --concat-RIL-delete --cluster-no-cols
 make -f makefile_RIL_50k_mode_ril_delete
 </pre>
 
 ##### RIL 50kbp with RIL mode activated, greedy correction and deletion of bad regions
+[up](#introgression-browser)
 
 <pre>./vcfmerger/aux/gen_makefile.py --input RIL.lst --filter-gff S_lycopersicum_chromosomes.2.40.fa_50000.gff   --project RIL_50k_mode_ril_delete_greedy --no-pickle --cluster-no-svg --smart_threads 25 --cluster-threads 5 --concat-RIL --concat-RIL-greedy --concat-RIL-delete --cluster-no-cols
 make -f makefile_RIL_50k_mode_ril_delete_greedy
@@ -663,9 +634,8 @@ make -f makefile_RIL_50k_mode_ril_delete_greedy
 
 
 
-<a id="RunManually"></a>
-
 ### Manually
+[up](#introgression-browser)
 
 
 
@@ -751,32 +721,22 @@ make -f makefile_RIL_50k_mode_ril_delete_greedy
 
 
 
-<a id="Merging"></a>
-
 ## Merging
-
-<a id="Splitting"></a>
+[up](#introgression-browser)
 
 ## Splitting
-
-<a id="Cleaning"></a>
+[up](#introgression-browser)
 
 ## Cleaning
-
-<a id="Phylogeny"></a>
+[up](#introgression-browser)
 
 ## Phylogeny
-
-<a id="Extraction"></a>
+[up](#introgression-browser)
 
 ## Extraction
-
-<a id="Databasecreation"></a>
+[up](#introgression-browser)
 
 ## Database creation
-
-
-
 
 
 
