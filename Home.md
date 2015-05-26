@@ -5,42 +5,40 @@
 
 # Introgression Browser
 
-*   [Introduction](#Introduction)
-*   [Get Data](#GetData)
-*   [Interface](#Interface)
-*   [Installation](#Installation)
+*   [Introduction](#introduction)
+*   [Get Data](#get-data)
+*   [Interface](#interface)
+*   [Installation](#installation)
 
-*   [Docker](#Docker)
-*   [Virtual Machine](#VirtualMachine)
+*   [Docker](#docker)
+*   [Virtual Machine](#virtual-machine)
 
-*   [VirtualBox](#VirtualBox)
-*   [VMWare](#VMWare)
+*   [VirtualBox](#virtualbox)
+*   [VMWare](#vmware)
 
-*   [Manually](#Manually)
+*   [Manually](#manually)
 
-*   [Getting the code](#Gettingthecode)
-*   [Global dependencies](#Globaldependencies)
-*   [Installing Front End](#InstallingFrontEnd)
-*   [Installing Back End](#InstallingBackEnd)
+*   [Getting the code](#getting-the-code)
+*   [Global dependencies](#global-dependencies)
+*   [Installing Front End](#installing-front-end)
+*   [Installing Back End](#installing-back-end)
 
- | 
+*   [Running Server](#running-server)
+*   [Running Calculations](#running-calculations)
 
-*   [Running Server](#RunningServer)
-*   [Running Calculations](#RunningCalculations)
+*   [General](#general)
+*   [Input Data](#input-data)
+*   [Run](#run)
 
-*   [General](#General)
-*   [Input Data](#InputData)
-*   [Run](#Run)
+*   [Automatically](#automatically)
+*   [Manually](#manually)
 
-*   [Automatically](#Automatically)
-*   [Manually](#RunManually)
-
-*   [Merging](#Merging)
-*   [Splitting](#Splitting)
-*   [Cleaning](#Cleaning)
-*   [Phylogeny](#Phylogeny)
-*   [Extraction](#Extraction)
-*   [Database creation](#Databasecreation)
+*   [Merging](#merging)
+*   [Splitting](#splitting)
+*   [Cleaning](#cleaning)
+*   [Phylogeny](#phylogeny)
+*   [Extraction](#extraction)
+*   [Database creation](#database-creation)
 
 <a id="Introduction"></a>
 
