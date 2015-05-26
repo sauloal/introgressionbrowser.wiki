@@ -1,35 +1,9 @@
-<div class="wrapper">
-
-<header>
-
-<div class="view">
-
-<div class="view1">
-
 *   [View On **Docker**](https://registry.hub.docker.com/u/sauloal/introgressionbrowser/)
 *   [View On **GitHub**](https://github.com/sauloal/introgressionbrowser)
 *   [Download **ZIP File**](https://github.com/sauloal/introgressionbrowser/zipball/master)
 *   [Download **TAR Ball**](https://github.com/sauloal/introgressionbrowser/tarball/master)
 
-</div>
-
-<div class="view2">
-
 # Introgression Browser
-
-</div>
-
-</div>
-
-</header>
-
-<section>
-
-<div id="hlp">
-
-* * *
-
-| 
 
 *   [Introduction](#Introduction)
 *   [Get Data](#GetData)
@@ -61,23 +35,22 @@
 *   [Automatically](#Automatically)
 *   [Manually](#RunManually)
 
-<div class="hidden">*   [Merging](#Merging)*   [Splitting](#Splitting)*   [Cleaning](#Cleaning)*   [Phylogeny](#Phylogeny)*   [Extraction](#Extraction)*   [Database creation](#Databasecreation)</div>
+*   [Merging](#Merging)
+*   [Splitting](#Splitting)
+*   [Cleaning](#Cleaning)
+*   [Phylogeny](#Phylogeny)
+*   [Extraction](#Extraction)
+*   [Database creation](#Databasecreation)
 
- |
-
-</div>
-
-<div id="main"><a id="Introduction"></a>
+<a id="Introduction"></a>
 
 # Introduction
 
-<div class="text">See **[Paper](http://doi.org/10.1111/tpj.12800)**[![](https://travis-ci.org/sauloal/introgressionbrowser.svg?branch=master)](https://travis-ci.org/sauloal/introgressionbrowser)</div>
+See **[Paper](http://doi.org/10.1111/tpj.12800)**[![](https://travis-ci.org/sauloal/introgressionbrowser.svg?branch=master)](https://travis-ci.org/sauloal/introgressionbrowser)
 
 <a id="GetData"></a>
 
 # Get Data
-
-<div class="text">
 
 iBrowser can be downloaded as an self contained ([Virtual Box](https://www.virtualbox.org/wiki/Downloads)) virtual machine using [BitTorrent Sync](http://www.getsync.com/download) and this read-only key: [key](https://link.getsync.com/#f=ibrowser&sz=82E7&t=1&s=XRURISNZSGEFA5UC4YXOOGXVU3UPT5RW&i=CURLOZOC2WCBLKTMEAFXUGIKKXMLHZAGW&v=2.0) (860Mb). A manual can be found [here](virtualization/vbox/)
 
@@ -113,13 +86,12 @@ The data consists of:
 1.5K tom84_genes.sqlite.nfo
 </pre>
 
-</div>
 
 <a id="Interface"></a>
 
 # Interface
 
-<div class="text">The Web User Interface (Web UI) works in **Chrome** 37+ and **Firefox** 33+. The UI behaviour in **iExplorer** is erratic and therefore we discourage the use of this web browser. We haven't tested **Opera** and **Safari** web browsers, feedback is welcome.[
+The Web User Interface (Web UI) works in **Chrome** 37+ and **Firefox** 33+. The UI behaviour in **iExplorer** is erratic and therefore we discourage the use of this web browser. We haven't tested **Opera** and **Safari** web browsers, feedback is welcome.[
 
 click to enlarge
 
@@ -127,17 +99,17 @@ click to enlarge
 
 click to enlarge
 
-](https://raw.githubusercontent.com/sauloal/introgressionbrowser/master/static/images/manual.png)</div>
+](https://raw.githubusercontent.com/sauloal/introgressionbrowser/master/static/images/manual.png)
 
 <a id="Installation"></a>
 
 # Installation
 
-<div class="text"><a id="Docker"></a>
+<a id="Docker"></a>
 
 ## Docker
 
-<div class="text">for standalone:
+for standalone:
 
 <pre>docker run -it --rm \
 -v $PWD/data:/var/www/ibrowser/data \
@@ -167,17 +139,16 @@ sauloal/introgressionbrowser_local
 Open your browser at 127.0.0.1:10000
  replace 127.0.0.1 for 0.0.0.0 in the command line if you want others in your network to be able to access your iBrowser instance.
  replace the -it for -d to run in the background
-</div>
 
 <a id="VirtualMachine"></a>
 
 ## Virtual Machine
 
-<div class="text"><a id="VirtualBox"></a>
+<a id="VirtualBox"></a>
 
 ### VirtualBox
 
-<div class="text">The virtual machine should run automatically.
+The virtual machine should run automatically.
  The only procedure is to share your data folder (in your host computer) as "DATA". A step-by-step manual can be found [here](virtualization/vbox/).
  In case you want/need to do it manually, please find bellow instructions:
 
@@ -194,15 +165,12 @@ mount -a
 ls /media/data
 </pre>
 
-</div>
-
 <a id="VMWare"></a>
 
 ### VMWare
 
-<div class="text">currently there's a bug in vmware which doesn't allows for the mounting of shared folders. **For this reason vmware is not currently supported**
+currently there's a bug in vmware which doesn't allows for the mounting of shared folders. **For this reason vmware is not currently supported**
 
-<div class="hidden">
 
 <pre>mkdir /mnt/cdrom
 mount /dev/cdrom /mnt/cdrom
@@ -216,32 +184,28 @@ rm -rf vm
 ls /mnt/hgfs/data
 </pre>
 
-</div>
 
-</div>
-
-</div>
 
 <a id="Manually"></a>
 
 ## Manually
 
-<div class="text"><a id="Gettingthecode"></a>
+<a id="Gettingthecode"></a>
 
 ### Getting the code
 
-<div class="text">Clone or download Introgression Browser.
+Clone or download Introgression Browser.
 
 <pre>git clone https://github.com/sauloal/introgressionbrowser
 </pre>
 
-</div>
+
 
 <a id="Globaldependencies"></a>
 
 ### Global dependencies
 
-<div class="text">Install Linux dependencies:
+Install Linux dependencies:
 
 <pre>apt-get install -y -f libapache2-mod-wsgi apache2 nano build-essential                          \
                       checkinstall openssl sqlite3 libsqlite3-dev                               \
@@ -278,17 +242,17 @@ easy_install --user matplotlib
 easy_install --user MySQL-python
 </pre>
 
-Install pypy (Optional, but speeds up analysis)</div>
+Install pypy (Optional, but speeds up analysis)
 
-</div>
 
-</div>
+
+
 
 <a id="RunningServer"></a>
 
 # Running Server
 
-<div class="text">Copy config.template to your data directory:
+Copy config.template to your data directory:
 
 <pre>cp config.template [PATH TO DATA FOLDER]/config.py
 </pre>
@@ -368,23 +332,23 @@ Run ibrowser.py
 <pre>./ibrowser.py [PATH TO DATA FOLDER]
 </pre>
 
-</div>
+
 
 <a id="RunningCalculations"></a>
 
 # Running Calculations
 
-<div class="text"><a id="General"></a>
+<a id="General"></a>
 
 ## General
 
-<div class="text">This set of scripts takes as input a series of Variant Call Files (VCF) of species mapped against a single reference. After a series of conversions, all homozigous Single Nucleotide Polymorphisms (SNP) are extracted while ignoring heterozigous SNPS (hetSNP), Multiple Nucleotide Polymorphisms (MNP) and Insertion/Deletion events (InDel). For each individual, the reference's nucleotide will be assigned unless a SNP is presented. If any individual has a MNP, hetSNP or InDel at a given position, this position is skipped entirely. A General Feature Format (GFF) describing coordinates is used to split the genome into segments. Those segments can be genes, even sized fragments (10kb, 50kb, etc) or particular segments of interest as long as the coordinates are the same as the VCF files. A auxiliary script is provided to generate evenly sized segments. For each selected segment a fasta file will be generated and FastTree will create a distance matrix and a Newick Tree. After all data has been processed, the three files (fasta, matrix and newick) will be read and converted to a database. The webserver scripts will read and serve the data to a web browser. There are three scripts, a main script serves the data and two auxiliary servers to perform on-the-fly clustering and image conversion (from SVG to PNG).</div>
+This set of scripts takes as input a series of Variant Call Files (VCF) of species mapped against a single reference. After a series of conversions, all homozigous Single Nucleotide Polymorphisms (SNP) are extracted while ignoring heterozigous SNPS (hetSNP), Multiple Nucleotide Polymorphisms (MNP) and Insertion/Deletion events (InDel). For each individual, the reference's nucleotide will be assigned unless a SNP is presented. If any individual has a MNP, hetSNP or InDel at a given position, this position is skipped entirely. A General Feature Format (GFF) describing coordinates is used to split the genome into segments. Those segments can be genes, even sized fragments (10kb, 50kb, etc) or particular segments of interest as long as the coordinates are the same as the VCF files. A auxiliary script is provided to generate evenly sized segments. For each selected segment a fasta file will be generated and FastTree will create a distance matrix and a Newick Tree. After all data has been processed, the three files (fasta, matrix and newick) will be read and converted to a database. The webserver scripts will read and serve the data to a web browser. There are three scripts, a main script serves the data and two auxiliary servers to perform on-the-fly clustering and image conversion (from SVG to PNG).
 
 <a id="InputData"></a>
 
 ## Input Data
 
-<div class="text">Enter the introgression browser folder
+Enter the introgression browser folder
 
 <pre>cd ~/introgressionbrowser/
                   </pre>
@@ -462,17 +426,17 @@ pgrep -f ibrowser.py | xargs kill
 pythob ibrowser.py data/
                   </pre>
 
-</div>
+
 
 <a id="Run"></a>
 
 ## Run
 
-<div class="text"><a id="Automatically"></a>
+<a id="Automatically"></a>
 
 ### Automatically
 
-<div class="text">
+
 
 <pre>
     Run vcfmerger/aux/gen_makefile.py to create a makefile for your project
@@ -699,13 +663,13 @@ make -f makefile_RIL_50k_mode_ril_delete
 make -f makefile_RIL_50k_mode_ril_delete_greedy
 </pre>
 
-</div>
+
 
 <a id="RunManually"></a>
 
 ### Manually
 
-<div class="text">
+
 
 <pre>    Merge VCF files:
         vcfmerger/vcfmerger.py short.lst
@@ -785,11 +749,11 @@ make -f makefile_RIL_50k_mode_ril_delete_greedy
                 walk_out_10k.sqlite
 </pre>
 
-</div>
 
-</div>
 
-<div class="hidden"><a id="Merging"></a>
+
+
+<a id="Merging"></a>
 
 ## Merging
 
@@ -813,34 +777,17 @@ make -f makefile_RIL_50k_mode_ril_delete_greedy
 
 ## Database creation
 
-</div>
 
-</div>
 
-</div>
 
-</section>
 
-<footer>
 
-<div class="view">
 
-<div class="view12">
 
 <small>This project is maintained by Saulo Aflitos ( [GitHub](https://github.com/sauloal) and [LinkedIn](https://www.linkedin.com/in/sauloaflitos) ) with support from [Applied Bioinformatics](http://www.ab.wur.nl/ab/) and [WageningenUR](http://www.wageningenur.nl/en.htm)</small>
 
-</div>
-
-<div class="view3">
 
 <small>Hosted on GitHub Pages — Theme by [orderedlist](https://github.com/orderedlist)</small>
 
-</div>
-
-</div>
-
-</footer>
-
-</div>
 
 <script type="text/javascript">var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www."); document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));</script> <script type="text/javascript">try { var pageTracker = _gat._getTracker("UA-5291039-9"); pageTracker._trackPageview(); } catch(err) {}</script>
