@@ -88,15 +88,12 @@ The data consists of:
 # Interface
 [up](#introgression-browser)
 
-The Web User Interface (Web UI) works in **Chrome** 37+ and **Firefox** 33+. The UI behaviour in **iExplorer** is erratic and therefore we discourage the use of this web browser. We haven't tested **Opera** and **Safari** web browsers, feedback is welcome.[
+The Web User Interface (Web UI) works in **Chrome** 37+ and **Firefox** 33+. The UI behaviour in **iExplorer** is erratic and therefore we discourage the use of this web browser. We haven't tested **Opera** and **Safari** web browsers, feedback is welcome.
 
-click to enlarge
 
 ![](https://raw.githubusercontent.com/sauloal/introgressionbrowser/master/static/images/manual.png)
 
-click to enlarge
-
-](https://raw.githubusercontent.com/sauloal/introgressionbrowser/master/static/images/manual.png)
+[click to enlarge](https://raw.githubusercontent.com/sauloal/introgressionbrowser/master/static/images/manual.png)
 
 # Installation
 [up](#introgression-browser)
@@ -112,8 +109,7 @@ for standalone:
 -v $PWD/error.log:/var/log/apache2/error.log \
 -p 127.0.0.1:10000:10000 \
 --name ibrowser \
-sauloal/introgressionbrowser
-</pre>
+sauloal/introgressionbrowser</pre>
 
 for local copy,run:
 
@@ -128,12 +124,13 @@ docker run -it --rm \
 -v $PWD/error.log:/var/log/apache2/error.log \
 -p 127.0.0.1:10000:10000 \
 --name ibrowser \
-sauloal/introgressionbrowser_local
-</pre>
+sauloal/introgressionbrowser_local</pre>
 
 Open your browser at 127.0.0.1:10000
- replace 127.0.0.1 for 0.0.0.0 in the command line if you want others in your network to be able to access your iBrowser instance.
- replace the -it for -d to run in the background
+
+replace 127.0.0.1 for 0.0.0.0 in the command line if you want others in your network to be able to access your iBrowser instance.
+
+replace the -it for -d to run in the background
 
 
 
@@ -208,8 +205,7 @@ apt-get install -y -f python-setuptools python-dev python-numpy python-scipy    
 
 Install python dependencies:
 
-<pre>pip install --requirement requirements.txt
-</pre>
+<pre>pip install --requirement requirements.txt</pre>
 
 OR
 
