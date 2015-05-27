@@ -109,7 +109,8 @@ for standalone:
 -v $PWD/error.log:/var/log/apache2/error.log \
 -p 127.0.0.1:10000:10000 \
 --name ibrowser \
-sauloal/introgressionbrowser</pre>
+sauloal/introgressionbrowser
+</pre>
 
 for local copy,run:
 
@@ -124,14 +125,14 @@ docker run -it --rm \
 -v $PWD/error.log:/var/log/apache2/error.log \
 -p 127.0.0.1:10000:10000 \
 --name ibrowser \
-sauloal/introgressionbrowser_local</pre>
+sauloal/introgressionbrowser_local
+</pre>
 
 Open your browser at 127.0.0.1:10000
 
 replace 127.0.0.1 for 0.0.0.0 in the command line if you want others in your network to be able to access your iBrowser instance.
 
 replace the -it for -d to run in the background
-
 
 
 ## Virtual Machine
@@ -142,8 +143,8 @@ replace the -it for -d to run in the background
 [up](#introgression-browser)
 
 The virtual machine should run automatically.
- The only procedure is to share your data folder (in your host computer) as "DATA". A step-by-step manual can be found [here](virtualization/vbox/).
- In case you want/need to do it manually, please find bellow instructions:
+The only procedure is to share your data folder (in your host computer) as "DATA". A step-by-step manual can be found [here](virtualization/vbox/).
+In case you want/need to do it manually, please find bellow instructions:
 
 <pre>wget http://download.virtualbox.org/virtualbox/4.3.6/VBoxGuestAdditions_4.3.6.iso
 mkdir vbox
@@ -155,7 +156,8 @@ umount vbox
 edit /etc/fstab adding
   data /media/data vboxsf re 0 0
 mount -a
-ls /media/data</pre>
+ls /media/data
+</pre>
 
 ### VMWare
 [up](#introgression-browser)
@@ -172,7 +174,8 @@ cd vmware-tools-distrib
 ./vmware-install.pl -d
 cd ../..
 rm -rf vm
-ls /mnt/hgfs/data</pre>
+ls /mnt/hgfs/data
+</pre>
 
 
 
@@ -184,7 +187,8 @@ ls /mnt/hgfs/data</pre>
 
 Clone or download Introgression Browser.
 
-<pre>git clone https://github.com/sauloal/introgressionbrowser</pre>
+<pre>git clone https://github.com/sauloal/introgressionbrowser
+</pre>
 
 
 
@@ -201,11 +205,13 @@ Install Linux dependencies:
 
 apt-get install -y -f python-setuptools python-dev python-numpy python-scipy                    \
                       python-matplotlib python-pandas python-sympy python-pip python-imaging    \
-                      python-numpy pylint</pre>
+                      python-numpy pylint
+</pre>
 
 Install python dependencies:
 
-<pre>pip install --requirement requirements.txt</pre>
+<pre>pip install --requirement requirements.txt
+</pre>
 
 OR
 
@@ -224,7 +230,8 @@ easy_install --user Image
 easy_install --user numpy
 easy_install --user scipy
 easy_install --user matplotlib
-easy_install --user MySQL-python</pre>
+easy_install --user MySQL-python
+</pre>
 
 Install pypy (Optional, but speeds up analysis)
 
@@ -236,7 +243,8 @@ Install pypy (Optional, but speeds up analysis)
 
 Copy config.template to your data directory:
 
-<pre>cp config.template [PATH TO DATA FOLDER]/config.py</pre>
+<pre>cp config.template [PATH TO DATA FOLDER]/config.py
+</pre>
 
 Edit config.py to configure:
 
@@ -257,11 +265,13 @@ librepaths = [
     '/favicon.ico'
 ]
 
-DEBUG                     = False</pre>
+DEBUG                     = False
+</pre>
 
 Initialize iBrowser by running:
 
-<pre>./ibrowser.py [PATH TO DATA FOLDER] init</pre>
+<pre>./ibrowser.py [PATH TO DATA FOLDER] init
+</pre>
 
 This will
 
@@ -276,33 +286,40 @@ This will
 *   <span class="strong">(ADVISED)</span> Change admin password (otherwise default admin:admin will be created) by running:
 
 <pre>./ibrowser.py [PATH TO DATA FOLDER] deluser admin
-./ibrowser.py [PATH TO DATA FOLDER] adduser admin [DESIRED PASSWORD]</pre>
+./ibrowser.py [PATH TO DATA FOLDER] adduser admin [DESIRED PASSWORD]
+</pre>
 
 *   Optional
 
 *   (Default: 2048) Change RSA key size by editing [PATH TO DATA FOLDER]/config.keylen
 
-<pre>echo 2048 > [PATH TO DATA FOLDER]/config.keylen</pre>
+<pre>echo 2048 > [PATH TO DATA FOLDER]/config.keylen
+</pre>
 
 *   Clean all config by running:
 
-<pre>./ibrowser.py [PATH TO DATA FOLDER] clean</pre>
+<pre>./ibrowser.py [PATH TO DATA FOLDER] clean
+</pre>
 
 *   Create users manually by running (can be perfomed in the UI):
 
-<pre>./ibrowser.py [PATH TO DATA FOLDER] adduser [USER] [DESIRED PASSWORD]</pre>
+<pre>./ibrowser.py [PATH TO DATA FOLDER] adduser [USER] [DESIRED PASSWORD]
+</pre>
 
 *   Delete users manually by running (can be perfomed in the UI):
 
-<pre>./ibrowser.py [PATH TO DATA FOLDER] deluser [USER]</pre>
+<pre>./ibrowser.py [PATH TO DATA FOLDER] deluser [USER]
+</pre>
 
 *   List users by running (can be perfomed in the UI):
 
-<pre>./ibrowser.py [PATH TO DATA FOLDER] listusers</pre>
+<pre>./ibrowser.py [PATH TO DATA FOLDER] listusers
+</pre>
 
 Run ibrowser.py
 
-<pre>./ibrowser.py [PATH TO DATA FOLDER]</pre>
+<pre>./ibrowser.py [PATH TO DATA FOLDER]
+</pre>
 
 
 
@@ -321,29 +338,34 @@ This set of scripts takes as input a series of Variant Call Files (VCF) of speci
 
 Enter the introgression browser folder
 
-<pre>cd ~/introgressionbrowser/</pre>
+<pre>cd ~/introgressionbrowser/
+</pre>
 
 If in a VM, check if your files were correctly shared by virtual box.
 
-<pre>ls data</pre>
+<pre>ls data
+</pre>
 
 if you don't see your files, there's a mistake in the VM configuration. If you see you data, you can proceed. Enter the data folder. The folder structure should be as follows:
 
 <pre>~/introgressionbrowser/
 ~/introgressionbrowser/data/
 ~/introgressionbrowser/data/analysis/
-~/introgressionbrowser/​data/analysis/input/</pre>
+~/introgressionbrowser/​data/analysis/input/
+</pre>
 
 Inside the **data/analysis** folder, create a symlink to the executables:
 
 <pre>cd data/analysis
-ln -s ../../vcfmerger .</pre>
+ln -s ../../vcfmerger .
+</pre>
 
 add all your VCF files inside **input** folder. add your reference fasta file in the base folder. create a **TAB** delimited file containing the name of your input files **(\t stands for TAB)**:
 
 <pre>1\tinput/file1.vcf.gz\tspecies 1
 1\tinput/file2.vcf.gz\tspecies 2
-1\tinput/file2.vcf.gz\tspecies 2</pre>
+1\tinput/file2.vcf.gz\tspecies 2
+</pre>
 
 the folder structure should resemble:
 
@@ -351,38 +373,46 @@ the folder structure should resemble:
 ~/introgressionbrowser/data/analysis/input/file1.vcf.gz
 ~/introgressionbrowser/data/analysis/input/file2.vcf.gz
 ~/introgressionbrowser/data/analysis/input/file2.vcf.gz
-~/introgressionbrowser/data/analysis/analysis.csv</pre>
+~/introgressionbrowser/data/analysis/analysis.csv
+</pre>
 
 Now you can run:
 
-<pre>vcfmerger/aux/gen_makefile.py</pre>
+<pre>vcfmerger/aux/gen_makefile.py
+</pre>
 
 This will generate a makefile for you project (follow one of the examples in the manual) To run the analysis:
 
-<pre>make</pre>
+<pre>make
+</pre>
 
 It will generate a database output:
 
-<pre>~/introgressionbrowser/data/analysis/analysis.sqlite</pre>
+<pre>~/introgressionbrowser/data/analysis/analysis.sqlite
+</pre>
 
 Now create a link to the **data** folder:
 
 <pre>cd ~/introgressionbrowser/data
-ln -s analysis/analysis.sqlite .</pre>
+ln -s analysis/analysis.sqlite .
+</pre>
 
 restart ibrowser: If inside a VM, you can restart ibrowser:
 
-<pre>~/introgressionbrowser/restart.sh</pre>
+<pre>~/introgressionbrowser/restart.sh
+</pre>
 
 Or restart the VM:
 
-<pre>sudo shutdown -r now</pre>
+<pre>sudo shutdown -r now
+</pre>
 
 If not inside a VM, you can restart ibrowser:
 
 <pre>cd ~/introgressionbrowser/
 pgrep -f ibrowser.py | xargs kill
-pythob ibrowser.py data/</pre>
+pythob ibrowser.py data/
+</pre>
 
 
 ## Run
