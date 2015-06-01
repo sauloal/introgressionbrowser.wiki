@@ -85,6 +85,7 @@ The data consists of:
 </pre>
 
 
+
 # Interface
 [up](#introgression-browser)
 
@@ -354,11 +355,16 @@ if you don't see your files, there's a mistake in the VM configuration. If you s
 ~/introgressionbrowser/​data/analysis/input/
 </pre>
 
-Inside the **data/analysis** folder, create a symlink to the executables:
-
+Inside the **data/analysis** folder, either:
+add vcfmerger to PATH:
+<pre>
+export PATH=../../vcfmerger:$PATH
+</pre>
+or create a symlink to the executables:
 <pre>cd data/analysis
 ln -s ../../vcfmerger .
 </pre>
+
 
 add all your VCF files inside **input** folder. add your reference fasta file in the base folder. create a **TAB** delimited file containing the name of your input files **(\t stands for TAB)**:
 
@@ -367,8 +373,30 @@ add all your VCF files inside **input** folder. add your reference fasta file in
 1\tinput/file2.vcf.gz\tspecies 2
 </pre>
 
-the folder structure should resemble:
+**IF YOU HAVE A MULTI-COLUMN VCF FILE. RUN _split_multicolumn_vcf.py_ ON YOUR FILE**:
+<pre>
+split_multicolumn_vcf.py multi_VCF.vcf
+</pre>
 
+it will create a VCF file for each of your samples:
+<pre>
+multi_VCFvcf_1_sample1.vcf
+multi_VCFvcf_1_sample2.vcf
+multi_VCFvcf_1_sample3.vcf
+multi_VCFvcf_1_sample4.vcf
+</pre>
+
+And it will automatically create a list file which you can use directly with iBrowser:
+<pre>
+$cat batch_1.vcf.lst
+1 multi_VCFvcf_1_sample1.vcf sample1
+1 multi_VCFvcf_1_sample2.vcf sample2
+1 multi_VCFvcf_1_sample3.vcf sample3
+1 multi_VCFvcf_1_sample4.vcf sample4
+</pre>
+
+
+the folder structure should resemble:
 <pre>~/introgressionbrowser/data/analysis/reference.fasta
 ~/introgressionbrowser/data/analysis/input/file1.vcf.gz
 ~/introgressionbrowser/data/analysis/input/file2.vcf.gz
