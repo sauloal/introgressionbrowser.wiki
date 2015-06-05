@@ -2,16 +2,16 @@
 *   Running Calculations
     - [General](#general)
     - [Input Data](#input-data)
-    - [Run](#run)
-    - Automatically
-        - [Examples](#examples)
-    - Manually
-        - [Merging](#merging)
-        - [Splitting](#splitting)
-        - [Cleaning](#cleaning)
-        - [Phylogeny](#phylogeny)
-        - [Extraction](#extraction)
-        - [Database creation](#database-creation)
+    - Run
+        - Automatically
+            - [Examples](#examples)
+        - Manually
+            - [Merging](#merging)
+            - [Splitting](#splitting)
+            - [Cleaning](#cleaning)
+            - [Phylogeny](#phylogeny)
+            - [Extraction](#extraction)
+            - [Database creation](#database-creation)
 
 
 # Running Server
@@ -108,9 +108,10 @@ Run ibrowser.py
 
 
 
+
+
+
 # Running Calculations
-
-
 ## General
 
 This set of scripts takes as input a series of Variant Call Files (VCF) of species mapped against a single reference. After a series of conversions, all homozigous Single Nucleotide Polymorphisms (SNP) are extracted while ignoring heterozigous SNPS (hetSNP), Multiple Nucleotide Polymorphisms (MNP) and Insertion/Deletion events (InDel). For each individual, the reference's nucleotide will be assigned unless a SNP is presented. If any individual has a MNP, hetSNP or InDel at a given position, this position is skipped entirely. A General Feature Format (GFF) describing coordinates is used to split the genome into segments. Those segments can be genes, even sized fragments (10kb, 50kb, etc) or particular segments of interest as long as the coordinates are the same as the VCF files. A auxiliary script is provided to generate evenly sized segments. For each selected segment a fasta file will be generated and FastTree will create a distance matrix and a Newick Tree. After all data has been processed, the three files (fasta, matrix and newick) will be read and converted to a database. The webserver scripts will read and serve the data to a web browser. There are three scripts, a main script serves the data and two auxiliary servers to perform on-the-fly clustering and image conversion (from SVG to PNG).
@@ -233,6 +234,11 @@ cd ~/introgressionbrowser/
 pgrep -f ibrowser.py | xargs kill
 pythob ibrowser.py data/
 ```
+
+
+
+
+
 
 
 ## Run
