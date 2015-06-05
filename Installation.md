@@ -10,7 +10,9 @@
         - [Global dependencies](#global-dependencies)
 
 # Get Data
-iBrowser can be downloaded as an self contained ([Virtual Box](https://www.virtualbox.org/wiki/Downloads)) virtual machine using [BitTorrent Sync](http://www.getsync.com/download) and this read-only key: [key](https://link.getsync.com/#f=ibrowser&sz=82E7&t=1&s=XRURISNZSGEFA5UC4YXOOGXVU3UPT5RW&i=CURLOZOC2WCBLKTMEAFXUGIKKXMLHZAGW&v=2.0) (860Mb). A manual can be found [here](virtualization/vbox/)
+iBrowser can be downloaded as an self contained ([Virtual Box](https://www.virtualbox.org/wiki/Downloads)) virtual machine using [BitTorrent Sync](http://www.getsync.com/download) and this read-only key: [key](https://link.getsync.com/#f=ibrowser&sz=82E7&t=1&s=XRURISNZSGEFA5UC4YXOOGXVU3UPT5RW&i=CURLOZOC2WCBLKTMEAFXUGIKKXMLHZAGW&v=2.0) (860Mb). 
+
+**A manual can be found [[here|virtualization-virtualbox]]**
 
 The data used in the iBrowser paper can be downloaded using [BitTorrent Sync](http://www.getsync.com/download) using the following read-only key: **[key](https://link.getsync.com/#f=ibrowser_data&sz=46E9&t=2&s=YUVV7GEOOE7AUTAPO67HLR7BHG4HIVLDJAMNOZFTYZCS2CPOIYEQ&i=CR56IPGBSAKXNLCGPWG6HAKN7EO7G2P4T&v=2.0)**.
 
