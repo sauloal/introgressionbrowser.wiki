@@ -20,8 +20,6 @@
 
 *   [Getting the code](#getting-the-code)
 *   [Global dependencies](#global-dependencies)
-*   [Installing Front End](#installing-front-end)
-*   [Installing Back End](#installing-back-end)
 
 *   [Running Server](#running-server)
 *   [Running Calculations](#running-calculations)
