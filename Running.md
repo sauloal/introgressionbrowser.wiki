@@ -1,19 +1,18 @@
 *   [Running Server](#running-server)
-*   [Running Calculations](#running-calculations)
+*   Running Calculations
+    - [General](#general)
+    - [Input Data](#input-data)
+    - [Run](#run)
+    - [Automatically](#automatically)
+        - [Examples](#examples)
+    - [Manually](#manually)
+        - [Merging](#merging)
+        - [Splitting](#splitting)
+        - [Cleaning](#cleaning)
+        - [Phylogeny](#phylogeny)
+        - [Extraction](#extraction)
+        - [Database creation](#database-creation)
 
-*   [General](#general)
-*   [Input Data](#input-data)
-*   [Run](#run)
-
-*   [Automatically](#automatically)
-*   [Manually](#manually)
-
-*   [Merging](#merging)
-*   [Splitting](#splitting)
-*   [Cleaning](#cleaning)
-*   [Phylogeny](#phylogeny)
-*   [Extraction](#extraction)
-*   [Database creation](#database-creation)
 
 # Running Server
 
@@ -405,7 +404,8 @@ pythob ibrowser.py data/
     Reload iBrowser
 ```
 
-#### examples of how to run gen_makefile.py can be found at vcfmerger/gen_makefile.py.examples
+#### Examples
+How to run gen_makefile.py can be found at vcfmerger/gen_makefile.py.examples
 
 ##### Arabidopsis 50Kbp
 
@@ -563,17 +563,14 @@ make -f makefile_RIL_50k_mode_ril_delete_greedy
 ```
 
 
+#### Merging
 
+#### Splitting
 
+#### Cleaning
 
-## Merging
+#### Phylogeny
 
-## Splitting
+#### Extraction
 
-## Cleaning
-
-## Phylogeny
-
-## Extraction
-
-## Database creation
+#### Database creation
