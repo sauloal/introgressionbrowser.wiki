@@ -4,18 +4,10 @@
 *   [Download **TAR Ball**](https://github.com/sauloal/introgressionbrowser/tarball/master)
 
 # Introgression Browser
-
-*   [Introduction](#introduction)
-*   [[Installation]]
-*   [[Running]]
-
-
-
-# Introduction
-[up](#introgression-browser)
-
 See **[Paper](http://doi.org/10.1111/tpj.12800)**[![](https://travis-ci.org/sauloal/introgressionbrowser.svg?branch=master)](https://travis-ci.org/sauloal/introgressionbrowser)
 
+*   [[Installation]]
+*   [[Running]]
 
 <small>This project is maintained by Saulo Aflitos ( [GitHub](https://github.com/sauloal) and [LinkedIn](https://www.linkedin.com/in/sauloaflitos) ) with support from [Applied Bioinformatics](http://www.ab.wur.nl/ab/) and [WageningenUR](http://www.wageningenur.nl/en.htm)</small>
 
