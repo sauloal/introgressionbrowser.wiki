@@ -16,7 +16,8 @@ The data used in the iBrowser paper can be downloaded using [BitTorrent Sync](ht
 
 The data consists of:
 
-<pre>total 39G
+```bash
+total 39G
 9.1G arabidopsis_50k.sqlite
 1.5K arabidopsis_50k.sqlite.nfo
 6.4G RIL_10k.sqlite
@@ -42,7 +43,7 @@ The data consists of:
 3.0K tom84.customorder
 3.9G tom84_genes.sqlite
 1.5K tom84_genes.sqlite.nfo
-</pre>
+```
 
 
 
@@ -59,18 +60,20 @@ The Web User Interface (Web UI) works in **Chrome** 37+ and **Firefox** 33+. The
 ## Docker
 for standalone:
 
-<pre>docker run -it --rm \
+```bash
+docker run -it --rm \
 -v $PWD/data:/var/www/ibrowser/data \
 -v $PWD/access.log:/var/log/apache2/access.log \
 -v $PWD/error.log:/var/log/apache2/error.log \
 -p 127.0.0.1:10000:10000 \
 --name ibrowser \
 sauloal/introgressionbrowser
-</pre>
+```
 
 for local copy,run:
 
-<pre>git clone git@github.com:sauloal/introgressionbrowser.git
+```bash
+git clone git@github.com:sauloal/introgressionbrowser.git
 
 cd introgressionbrowser
 
@@ -82,7 +85,7 @@ docker run -it --rm \
 -p 127.0.0.1:10000:10000 \
 --name ibrowser \
 sauloal/introgressionbrowser_local
-</pre>
+```
 
 Open your browser at 127.0.0.1:10000
 
@@ -97,7 +100,8 @@ The virtual machine should run automatically.
 The only procedure is to share your data folder (in your host computer) as "DATA". A step-by-step manual can be found [here](virtualization/vbox/).
 In case you want/need to do it manually, please find bellow instructions:
 
-<pre>wget http://download.virtualbox.org/virtualbox/4.3.6/VBoxGuestAdditions_4.3.6.iso
+```bash
+wget http://download.virtualbox.org/virtualbox/4.3.6/VBoxGuestAdditions_4.3.6.iso
 mkdir vbox
 mount VBoxGuestAdditions_4.3.6.iso vbox
 cd vbox
@@ -108,15 +112,15 @@ edit /etc/fstab adding
   data /media/data vboxsf re 0 0
 mount -a
 ls /media/data
-</pre>
+```
 
 
 
 ### VMWare
 currently there's a bug in vmware which doesn't allows for the mounting of shared folders. **For this reason vmware is not currently supported**
 
-
-<pre>mkdir /mnt/cdrom
+```bash
+mkdir /mnt/cdrom
 mount /dev/cdrom /mnt/cdrom
 mkdir ~/vm
 cd ~/vm
@@ -126,7 +130,7 @@ cd vmware-tools-distrib
 cd ../..
 rm -rf vm
 ls /mnt/hgfs/data
-</pre>
+```
 
 
 
@@ -135,8 +139,9 @@ ls /mnt/hgfs/data
 
 Clone or download Introgression Browser.
 
-<pre>git clone https://github.com/sauloal/introgressionbrowser
-</pre>
+```bash
+git clone https://github.com/sauloal/introgressionbrowser
+```
 
 
 
@@ -144,7 +149,8 @@ Clone or download Introgression Browser.
 ### Global dependencies
 Install Linux dependencies:
 
-<pre>apt-get install -y -f libapache2-mod-wsgi apache2 nano build-essential                          \
+```bash
+apt-get install -y -f libapache2-mod-wsgi apache2 nano build-essential                          \
                       checkinstall openssl sqlite3 libsqlite3-dev                               \
                       libfreetype6 libfreetype6-dev zlib1g-dev libjpeg62 libjpeg62-dev          \
                       pkg-config libblas-dev liblapack-dev gfortran zlib1g-dev
@@ -152,32 +158,35 @@ Install Linux dependencies:
 apt-get install -y -f python-setuptools python-dev python-numpy python-scipy                    \
                       python-matplotlib python-pandas python-sympy python-pip python-imaging    \
                       python-numpy pylint
-</pre>
+```
 
 Install python dependencies:
 
-<pre>pip install --requirement requirements.txt
-</pre>
+```bash
+pip install --requirement requirements.txt
+```
 
 OR
 
-<pre>easy_install --user flask
+```bash
+easy_install --user flask
 easy_install --user ete2
 easy_install --user sqlalchemy
 easy_install --user Flask-SQLAlchemy
 easy_install --user pysha3
 easy_install --user pycrypto
-</pre>
+```
 
 If not possible to install python libraries system wide with apt-get, install also:
 
-<pre>easy_install --user Pillow
+```bash
+easy_install --user Pillow
 easy_install --user Image
 easy_install --user numpy
 easy_install --user scipy
 easy_install --user matplotlib
 easy_install --user MySQL-python
-</pre>
+```
 
 Install pypy (Optional, but speeds up analysis)
 
