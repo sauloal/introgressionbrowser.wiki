@@ -93,8 +93,6 @@ replace the -it for -d to run in the background
 
 ## Virtual Machine
 ### VirtualBox
-[up](#introgression-browser)
-
 The virtual machine should run automatically.
 The only procedure is to share your data folder (in your host computer) as "DATA". A step-by-step manual can be found [here](virtualization/vbox/).
 In case you want/need to do it manually, please find bellow instructions:
@@ -112,9 +110,9 @@ mount -a
 ls /media/data
 </pre>
 
-### VMWare
-[up](#introgression-browser)
 
+
+### VMWare
 currently there's a bug in vmware which doesn't allows for the mounting of shared folders. **For this reason vmware is not currently supported**
 
 
@@ -133,10 +131,7 @@ ls /mnt/hgfs/data
 
 
 ## Manually
-[up](#introgression-browser)
-
 ### Getting the code
-[up](#introgression-browser)
 
 Clone or download Introgression Browser.
 
@@ -147,8 +142,6 @@ Clone or download Introgression Browser.
 
 
 ### Global dependencies
-[up](#introgression-browser)
-
 Install Linux dependencies:
 
 <pre>apt-get install -y -f libapache2-mod-wsgi apache2 nano build-essential                          \
