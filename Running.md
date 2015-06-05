@@ -3,9 +3,9 @@
     - [General](#general)
     - [Input Data](#input-data)
     - [Run](#run)
-    - [Automatically](#automatically)
+    - Automatically
         - [Examples](#examples)
-    - [Manually](#manually)
+    - Manually
         - [Merging](#merging)
         - [Splitting](#splitting)
         - [Cleaning](#cleaning)
