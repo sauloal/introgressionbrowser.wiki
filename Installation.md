@@ -1,6 +1,15 @@
-# Get Data
-[up](#introgression-browser)
+* [Get Data](#get-data)
+* [Interface](#interface)
+* Installation
+    - [Docker](#docker)
+    - Virtual Machine
+        - [VirtualBox](#virtualbox)
+        - [VMWare](#vmware)
+    - Manually
+        - [Getting the code](#getting-the-code)
+        - [Global dependencies](#global-dependencies)
 
+# Get Data
 iBrowser can be downloaded as an self contained ([Virtual Box](https://www.virtualbox.org/wiki/Downloads)) virtual machine using [BitTorrent Sync](http://www.getsync.com/download) and this read-only key: [key](https://link.getsync.com/#f=ibrowser&sz=82E7&t=1&s=XRURISNZSGEFA5UC4YXOOGXVU3UPT5RW&i=CURLOZOC2WCBLKTMEAFXUGIKKXMLHZAGW&v=2.0) (860Mb). A manual can be found [here](virtualization/vbox/)
 
 The data used in the iBrowser paper can be downloaded using [BitTorrent Sync](http://www.getsync.com/download) using the following read-only key: **[key](https://link.getsync.com/#f=ibrowser_data&sz=46E9&t=2&s=YUVV7GEOOE7AUTAPO67HLR7BHG4HIVLDJAMNOZFTYZCS2CPOIYEQ&i=CR56IPGBSAKXNLCGPWG6HAKN7EO7G2P4T&v=2.0)**.
@@ -38,7 +47,6 @@ The data consists of:
 
 
 # Interface
-[up](#introgression-browser)
 
 The Web User Interface (Web UI) works in **Chrome** 37+ and **Firefox** 33+. The UI behaviour in **iExplorer** is erratic and therefore we discourage the use of this web browser. We haven't tested **Opera** and **Safari** web browsers, feedback is welcome.
 
@@ -48,11 +56,7 @@ The Web User Interface (Web UI) works in **Chrome** 37+ and **Firefox** 33+. The
 [click to enlarge](https://raw.githubusercontent.com/sauloal/introgressionbrowser/master/static/images/manual.png)
 
 # Installation
-[up](#introgression-browser)
-
 ## Docker
-[up](#introgression-browser)
-
 for standalone:
 
 <pre>docker run -it --rm \
@@ -88,9 +92,6 @@ replace the -it for -d to run in the background
 
 
 ## Virtual Machine
-[up](#introgression-browser)
-
-
 ### VirtualBox
 [up](#introgression-browser)
 
