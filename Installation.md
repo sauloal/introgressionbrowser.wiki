@@ -8,6 +8,13 @@
     - Manually
         - [Getting the code](#getting-the-code)
         - [Global dependencies](#global-dependencies)
+            - [Global dependencies - Visualization](#global-dependencies---Visualization)
+                - [Global dependencies - Visualization - Standalone](#global-dependencies---visualization---standalone)
+                    - [Install Linux dependencies](#install-linux-dependencies)
+                    - [Install python dependencies](#install-python-dependencies)
+                - [Global dependencies - Visualization - Apache](#global-dependencies---visualization---apache)
+                    - [Install Linux dependencies](#install-apache-dependencies)
+            - [Global dependencies - Calculations](#global-dependencies---calculations)
 
 # Get Data
 iBrowser can be downloaded as an self contained ([Virtual Box](https://www.virtualbox.org/wiki/Downloads)) virtual machine using [BitTorrent Sync](http://www.getsync.com/download) and this read-only key: [key](https://link.getsync.com/#f=ibrowser&sz=82E7&t=1&s=XRURISNZSGEFA5UC4YXOOGXVU3UPT5RW&i=CURLOZOC2WCBLKTMEAFXUGIKKXMLHZAGW&v=2.0) (860Mb). 
@@ -152,7 +159,7 @@ git clone https://github.com/sauloal/introgressionbrowser
 #### Global dependencies - Visualization
 ##### Global dependencies - Visualization - Standalone
 
-###### Install Linux dependencies:
+###### Install Linux dependencies
 ```bash
 apt-get install -y -f build-essential checkinstall openssl sqlite3 libsqlite3-dev               \
                       libfreetype6 libfreetype6-dev zlib1g-dev libjpeg62 libjpeg62-dev          \
@@ -163,7 +170,7 @@ apt-get install -y -f python-setuptools python-dev python-numpy python-scipy    
                       python-numpy
 ```
 
-###### Install python dependencies:
+###### Install python dependencies
 ```bash
 pip install --requirement requirements.txt
 ```
@@ -191,9 +198,9 @@ easy_install --user MySQL-python
 ```
 
 ##### Global dependencies - Visualization - Apache
-* Besides all standalone dependencies. *
+**Besides all standalone dependencies.**
 
-Install Linux dependencies:
+###### Install Apache dependencies
 ```bash
 apt-get install -y -f libapache2-mod-wsgi apache2 
 ```
@@ -204,4 +211,3 @@ apt-get install -y -f libapache2-mod-wsgi apache2
 * Besides all standalone dependencies. *
 
 Install pypy (Optional, but speeds up analysis)
-
