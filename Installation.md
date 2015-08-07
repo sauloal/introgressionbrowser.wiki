@@ -149,21 +149,21 @@ git clone https://github.com/sauloal/introgressionbrowser
 
 
 ### Global dependencies
-Install Linux dependencies:
+#### Global dependencies - Visualization
+##### Global dependencies - Visualization - Standalone
 
+###### Install Linux dependencies:
 ```bash
-apt-get install -y -f libapache2-mod-wsgi apache2 nano build-essential                          \
-                      checkinstall openssl sqlite3 libsqlite3-dev                               \
+apt-get install -y -f build-essential checkinstall openssl sqlite3 libsqlite3-dev               \
                       libfreetype6 libfreetype6-dev zlib1g-dev libjpeg62 libjpeg62-dev          \
                       pkg-config libblas-dev liblapack-dev gfortran zlib1g-dev
 
 apt-get install -y -f python-setuptools python-dev python-numpy python-scipy                    \
                       python-matplotlib python-pandas python-sympy python-pip python-imaging    \
-                      python-numpy pylint
+                      python-numpy
 ```
 
-Install python dependencies:
-
+###### Install python dependencies:
 ```bash
 pip install --requirement requirements.txt
 ```
@@ -190,6 +190,18 @@ easy_install --user matplotlib
 easy_install --user MySQL-python
 ```
 
-Install pypy (Optional, but speeds up analysis)
+##### Global dependencies - Visualization - Apache
+* Besides all standalone dependencies. *
 
+Install Linux dependencies:
+```bash
+apt-get install -y -f libapache2-mod-wsgi apache2 
+```
+
+
+
+### Global dependencies - Calculations
+* Besides all standalone dependencies. *
+
+Install pypy (Optional, but speeds up analysis)
 
