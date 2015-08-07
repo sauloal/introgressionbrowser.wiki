@@ -10,7 +10,7 @@
             * [Getting the code](Installation#getting-the-code)
             * [Global dependencies](Installation#global-dependencies)
 * Running
-    - [Running Server](Running#running-server)
+    - [Running Visualization Server](Running#running-visualization-server)
     - Running Calculations
         - [General](Running#general)
         - [Input Data](Running#input-data)
