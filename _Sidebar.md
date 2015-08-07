@@ -1,5 +1,5 @@
-* Installation
-    - [Get Data](#get-data)
+* [[Installation]]
+    - [Get Data]([[Installation#get-data]])
     - [Interface](#interface)
     - Installation
         - [Docker](#docker)
