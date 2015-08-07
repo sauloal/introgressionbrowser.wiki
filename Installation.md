@@ -8,7 +8,7 @@
     - Manually
         - [Getting the code](#getting-the-code)
         - [Global dependencies](#global-dependencies)
-            - [Global dependencies - Visualization](#global-dependencies---Visualization)
+            - [Global dependencies - Visualization](#global-dependencies---visualization)
                 - [Global dependencies - Visualization - Standalone](#global-dependencies---visualization---standalone)
                     - [Install Linux dependencies](#install-linux-dependencies)
                     - [Install python dependencies](#install-python-dependencies)
