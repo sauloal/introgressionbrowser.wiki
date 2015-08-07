@@ -1,26 +1,26 @@
 * [[Installation]]
-    - [Get Data]([[Installation]]#get-data)
-    - [Interface](#interface)
+    - [Get Data](../Installation#get-data)
+    - [Interface](../Installation#interface)
     - Installation
-        - [Docker](#docker)
+        - [Docker](../Installation#docker)
         - Virtual Machine
-            * [VirtualBox](#virtualbox)
-            * [VMWare](#vmware)
+            * [VirtualBox](../Installation#virtualbox)
+            * [VMWare](../Installation#vmware)
         - Manually
-            * [Getting the code](#getting-the-code)
-            * [Global dependencies](#global-dependencies)
+            * [Getting the code](../Installation#getting-the-code)
+            * [Global dependencies](../Installation#global-dependencies)
 * Running
-    - [Running Server](#running-server)
+    - [Running Server](../Running#running-server)
     - Running Calculations
-        - [General](#general)
-        - [Input Data](#input-data)
+        - [General](../Running#general)
+        - [Input Data](../Running#input-data)
         - Run
             - Automatically
-                - [Examples](#examples)
+                - [Examples](../Running#examples)
             - Manually
-                - [Merging](#merging)
-                - [Splitting](#splitting)
-                - [Cleaning](#cleaning)
-                - [Phylogeny](#phylogeny)
-                - [Extraction](#extraction)
-                - [Database creation](#database-creation)
+                - [Merging](../Running#merging)
+                - [Splitting](../Running#splitting)
+                - [Cleaning](../Running#cleaning)
+                - [Phylogeny](../Running#phylogeny)
+                - [Extraction](../Running#extraction)
+                - [Database creation](../Running#database-creation)
