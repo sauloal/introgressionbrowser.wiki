@@ -1,4 +1,4 @@
-*   [Running Server](#running-server)
+*   [Running Visualization Server](#running-visualization-server)
 *   Running Calculations
     - [General](#general)
     - [Input Data](#input-data)
@@ -14,7 +14,7 @@
             - [Database creation](#database-creation)
 
 
-# Running Server
+# Running Visualization Server
 
 Copy config.template to your data directory:
 
