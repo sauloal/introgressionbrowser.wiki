@@ -8,13 +8,13 @@
     - Manually
         - [Getting the code](#getting-the-code)
         - [Global dependencies](#global-dependencies)
-            - [Global dependencies - Visualization](#global-dependencies---visualization)
-                - [Global dependencies - Visualization - Standalone](#global-dependencies---visualization---standalone)
+            - [Visualization](#global-dependencies---visualization)
+                - [Standalone](#global-dependencies---visualization---standalone)
                     - [Install Linux dependencies](#install-linux-dependencies)
-                    - [Install python dependencies](#install-python-dependencies)
-                - [Global dependencies - Visualization - Apache](#global-dependencies---visualization---apache)
-                    - [Install Linux dependencies](#install-apache-dependencies)
-            - [Global dependencies - Calculations](#global-dependencies---calculations)
+                    - [Install Python dependencies](#install-python-dependencies)
+                - [Apache](#global-dependencies---visualization---apache)
+                    - [Install Apache dependencies](#install-apache-dependencies)
+            - [Calculations](#global-dependencies---calculations)
 
 # Get Data
 iBrowser can be downloaded as an self contained ([Virtual Box](https://www.virtualbox.org/wiki/Downloads)) virtual machine using [BitTorrent Sync](http://www.getsync.com/download) and this read-only key: [key](https://link.getsync.com/#f=ibrowser&sz=82E7&t=1&s=XRURISNZSGEFA5UC4YXOOGXVU3UPT5RW&i=CURLOZOC2WCBLKTMEAFXUGIKKXMLHZAGW&v=2.0) (860Mb). 
