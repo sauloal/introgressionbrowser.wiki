@@ -72,8 +72,6 @@ for standalone:
 ```bash
 docker run -it --rm \
 -v $PWD/data:/var/www/ibrowser/data \
--v $PWD/access.log:/var/log/apache2/access.log \
--v $PWD/error.log:/var/log/apache2/error.log \
 -p 127.0.0.1:10000:10000 \
 --name ibrowser \
 sauloal/introgressionbrowser
@@ -89,8 +87,6 @@ cd introgressionbrowser
 docker run -it --rm \
 -v $PWD:/var/www/ibrowser \
 -v $PWD/data:/var/www/ibrowser/data \
--v $PWD/access.log:/var/log/apache2/access.log \
--v $PWD/error.log:/var/log/apache2/error.log \
 -p 127.0.0.1:10000:10000 \
 --name ibrowser \
 sauloal/introgressionbrowser_local
