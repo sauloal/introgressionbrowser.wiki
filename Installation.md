@@ -74,7 +74,7 @@ docker run -it --rm \
 -v $PWD/data:/var/www/ibrowser/data \
 -p 127.0.0.1:10000:10000 \
 --name ibrowser \
-sauloal/introgressionbrowser python ibrowser.py data/
+sauloal/introgressionbrowser ./ibrowser.py data/
 ```
 
 for local copy,run:
@@ -89,7 +89,7 @@ docker run -it --rm \
 -v $PWD/data:/var/www/ibrowser/data \
 -p 127.0.0.1:10000:10000 \
 --name ibrowser \
-sauloal/introgressionbrowser_local python ibrowser.py data/
+sauloal/introgressionbrowser_local ./ibrowser.py data/
 ```
 
 Open your browser at 127.0.0.1:10000
