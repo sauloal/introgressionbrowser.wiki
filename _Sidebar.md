@@ -2,64 +2,64 @@
 
 --[Get Data](Installation#get-data)
 
-..[Interface](Installation#interface)
+--[Interface](Installation#interface)
 
-...Installation
+---Installation
 
-....[Docker](Installation#docker)
+----[Docker](Installation#docker)
 
-.....Virtual Machine
+-----Virtual Machine
 
-......[VirtualBox](Installation#virtualbox)
+------[VirtualBox](Installation#virtualbox)
 
-......[VMWare](Installation#vmware)
+------[VMWare](Installation#vmware)
 
-.....Manually
+-----Manually
 
-......[Getting the code](#getting-the-code)
+------[Getting the code](#getting-the-code)
 
-......[Global dependencies](#global-dependencies)
+------[Global dependencies](#global-dependencies)
 
-.......[Visualization](#global-dependencies---visualization)
+-------[Visualization](#global-dependencies---visualization)
 
-.......[Standalone](#global-dependencies---visualization---standalone)
+-------[Standalone](#global-dependencies---visualization---standalone)
 
-........[Install Linux dependencies](#install-linux-dependencies)
+--------[Install Linux dependencies](#install-linux-dependencies)
 
-........[Install Python dependencies](#install-python-dependencies)
+--------[Install Python dependencies](#install-python-dependencies)
 
-.......[Apache](#global-dependencies---visualization---apache)
+-------[Apache](#global-dependencies---visualization---apache)
 
-........[Install Apache dependencies](#install-apache-dependencies)
+--------[Install Apache dependencies](#install-apache-dependencies)
 
-.......[Calculations](#global-dependencies---calculations)
+-------[Calculations](#global-dependencies---calculations)
 
-.Running
+-Running
 
-..[Running Visualization Server](Running#running-visualization-server)
+--[Running Visualization Server](Running#running-visualization-server)
 
-..Running Calculations
+--Running Calculations
 
-...[General](Running#general)
+---[General](Running#general)
 
-...[Input Data](Running#input-data)
+---[Input Data](Running#input-data)
 
-...Run
+---Run
 
-....Automatically
+----Automatically
 
-.....[Examples](Running#examples)
+-----[Examples](Running#examples)
 
-....Manually
+----Manually
 
-.....[Merging](Running#merging)
+-----[Merging](Running#merging)
 
-.....[Splitting](Running#splitting)
+-----[Splitting](Running#splitting)
 
-.....[Cleaning](Running#cleaning)
+-----[Cleaning](Running#cleaning)
 
-.....[Phylogeny](Running#phylogeny)
+-----[Phylogeny](Running#phylogeny)
 
-.....[Extraction](Running#extraction)
+-----[Extraction](Running#extraction)
 
-.....[Database creation](Running#database-creation)
+-----[Database creation](Running#database-creation)
