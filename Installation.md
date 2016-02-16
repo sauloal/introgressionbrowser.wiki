@@ -101,8 +101,22 @@ replace the -it for -d to run in the background
 
 ## Virtual Machine
 ### VirtualBox
-The virtual machine should run automatically.
-The only procedure is to share your data folder (in your host computer) as "DATA". A step-by-step manual can be found [here](virtualization/vbox/).
+The virtual machine should login automatically.
+
+The only procedure necessary is to share your data folder (in your host computer) as "DATA". A step-by-step manual can be found [here](http://sauloal.github.io/introgressionbrowser/virtualization/vbox/).
+
+After booting your virtual machine:
+To Start:
+```bash
+./start.sh
+```
+To Stop press Ctrl+C:
+To shut down type:
+```bash
+off
+```
+NEVER PUT THE MACHINE TO SLEEP OR CLOSE IT WITHOUT PROPERLY SHUTTING IT DOWN.
+
 In case you want/need to do it manually, please find bellow instructions:
 
 ```bash
