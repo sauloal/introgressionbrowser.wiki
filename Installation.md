@@ -17,42 +17,7 @@
             - [Calculations](#global-dependencies---calculations)
 
 # Get Data
-iBrowser can be downloaded as an self contained ([Virtual Box](https://www.virtualbox.org/wiki/Downloads)) virtual machine using [BitTorrent Sync](http://www.getsync.com/download) and this read-only key: [key](https://link.getsync.com/#f=ibrowser&sz=82E7&t=1&s=XRURISNZSGEFA5UC4YXOOGXVU3UPT5RW&i=CURLOZOC2WCBLKTMEAFXUGIKKXMLHZAGW&v=2.0) (860Mb). 
-
-**A manual can be found [[here|virtualization-virtualbox]]**
-
-The data used in the iBrowser paper can be downloaded using [BitTorrent Sync](http://www.getsync.com/download) using the following read-only key: **[key](https://link.getsync.com/#f=ibrowser_data&sz=46E9&t=2&s=YUVV7GEOOE7AUTAPO67HLR7BHG4HIVLDJAMNOZFTYZCS2CPOIYEQ&i=CR56IPGBSAKXNLCGPWG6HAKN7EO7G2P4T&v=2.0)**.
-
-The data consists of:
-
-```bash
-total 39G
-9.1G arabidopsis_50k.sqlite
-1.5K arabidopsis_50k.sqlite.nfo
-6.4G RIL_10k.sqlite
-1.5K RIL_10k.sqlite.nfo
-1.5K RIL_50k_mode_ril_delete_greedy.sqlite.nfo
-1.6G RIL_50k_mode_ril_delete.sqlite
-1.5K RIL_50k_mode_ril_delete.sqlite.nfo
-995M RIL_50k_mode_ril_greedy.sqlite
-1.5K RIL_50k_mode_ril_greedy.sqlite.nfo
-1.6G RIL_50k_mode_ril.sqlite
-1.5K RIL_50k_mode_ril.sqlite.nfo
-1.6G RIL_50k.sqlite
-1.5K RIL_50k.sqlite.nfo
-1.5K RIL.customorder
- 67M tom84_10k_introgression.sqlite
-1.5K tom84_10k_introgression.sqlite.nfo
- 11G tom84_10k.sqlite
-1.5K tom84_10k.sqlite.nfo
- 27M tom84_50k_introgression.sqlite
-1.5K tom84_50k_introgression.sqlite.nfo
-3.1G tom84_50k.sqlite
-1.5K tom84_50k.sqlite.nfo
-3.0K tom84.customorder
-3.9G tom84_genes.sqlite
-1.5K tom84_genes.sqlite.nfo
-```
+The data used in the iBrowser paper can be found [[HERE|https://s3.eu-central-1.amazonaws.com/saulo.ibrowser/index.html]]
 
 
 
@@ -94,62 +59,37 @@ sauloal/introgressionbrowser_local ./ibrowser.py data/
 
 Open your browser at 127.0.0.1:10000
 
-replace 127.0.0.1 for 0.0.0.0 in the command line if you want others in your network to be able to access your iBrowser instance.
+Replace 127.0.0.1 for 0.0.0.0 in the command line if you want others in your network to be able to access your iBrowser instance.
 
-replace the -it for -d to run in the background
+Replace the -it for -d to run in the background
 
 
 ## Virtual Machine
 ### VirtualBox
-The virtual machine should login automatically.
+iBrowser can be downloaded as an self contained ([Virtual Box](https://www.virtualbox.org/wiki/Downloads)) virtual machine from [[HERE|https://s3.eu-central-1.amazonaws.com/saulo.ibrowser/index.html]]. 
 
-The only procedure necessary is to share your data folder (in your host computer) as "DATA". A step-by-step manual can be found [here](http://sauloal.github.io/introgressionbrowser/virtualization/vbox/).
+The only procedure necessary is to share the folder in your computer containing the processed data as "DATA". The procedure is described in the step-by-step manual found [[HERE|http://sauloal.github.io/introgressionbrowser/virtualization/vbox/]].
+
+The virtual machine will login automatically.
 
 After booting your virtual machine:
-To Start:
+**To start iBrowser:**
 ```bash
 ./start.sh
 ```
-To Stop press Ctrl+C:
-To shut down type:
+
+**To Stop iBrowser:** press Ctrl+C:
+
+**To shut down the virtual machine:** type
 ```bash
 off
 ```
-NEVER PUT THE MACHINE TO SLEEP OR CLOSE IT WITHOUT PROPERLY SHUTTING IT DOWN.
 
-In case you want/need to do it manually, please find bellow instructions:
-
-```bash
-wget http://download.virtualbox.org/virtualbox/4.3.6/VBoxGuestAdditions_4.3.6.iso
-mkdir vbox
-mount VBoxGuestAdditions_4.3.6.iso vbox
-cd vbox
-./VBoxLinuxAdditions.run
-cd ..
-umount vbox
-edit /etc/fstab adding
-  data /media/data vboxsf re 0 0
-mount -a
-ls /media/data
-```
-
+** NEVER PUT THE MACHINE TO SLEEP OR CLOSE IT WITHOUT PROPERLY SHUTTING IT DOWN. **
 
 
 ### VMWare
 currently there's a bug in vmware which doesn't allows for the mounting of shared folders. **For this reason vmware is not currently supported**
-
-```bash
-mkdir /mnt/cdrom
-mount /dev/cdrom /mnt/cdrom
-mkdir ~/vm
-cd ~/vm
-tar xvf /dev/cdrom/VMwareTools-9.6.1-1378637.tar.gz
-cd vmware-tools-distrib
-./vmware-install.pl -d
-cd ../..
-rm -rf vm
-ls /mnt/hgfs/data
-```
 
 
 
