@@ -73,6 +73,7 @@ The only procedure necessary is to share the folder in your computer containing 
 The virtual machine will login automatically.
 
 After booting your virtual machine:
+
 **To start iBrowser:**
 ```bash
 ./start.sh
