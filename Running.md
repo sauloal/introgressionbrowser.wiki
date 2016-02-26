@@ -152,12 +152,12 @@ if you don't see your files, there's a mistake in the VM configuration. If you s
 add all your VCF files inside **input** folder. add your reference fasta file in the base folder. create a **TAB** delimited file containing the name of your input files **(\t stands for TAB)**:
 
 ```bash
-1\tinput/file1.vcf.gz\tspecies 1
+1 input/file1.vcf.gz species 1
 1 input/file2.vcf.gz species 2
-1 input/file2.vcf.gz species 2
+1 input/file3.vcf.gz species 3
 ```
 
-**IF YOU HAVE A MULTI-COLUMN VCF FILE. RUN _split_multicolumn_vcf.py_ ON YOUR FILE**:
+**IF YOU HAVE A MULTI-COLUMN VCF FILE AND SINGLE SAMPLE VCF FILES. RUN _split_multicolumn_vcf.py_ ON YOUR FILE**:
 ```bash
 
 split_multicolumn_vcf.py multi_VCF.vcf
@@ -181,12 +181,46 @@ $cat batch_1.vcf.lst
 ```
 
 
+
+**IF YOU HAVE ONLY A MULTI-COLUMN VCF FILE RUN _vcfmerger_multicolumn.py_ ON YOUR FILE**:
+```
+usage: vcfmerger_multicolumn.py [-h] -i [INPUT] [-o [OUTPUT]] [-t [TABLE]]
+                                [-k [KEYS]] [-v [TABLE_VS]] [-c [TRANSLATION]]
+                                [-s [SAMPLES]] [-n] [-e]
+
+Simplify merged VCF file.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -i [INPUT], --input [INPUT]
+                        Input file
+  -o [OUTPUT], --output [OUTPUT]
+                        Output file
+  -t [TABLE], --table [TABLE]
+                        Input table
+  -k [KEYS], --keys [KEYS]
+                        Input keys
+  -v [TABLE_VS], --table-values [TABLE_VS]
+                        Input table values
+  -c [TRANSLATION], --chromosome-translation [TRANSLATION]
+                        Translation table to chromosome names [e.g.:
+                        1:Chr1;2:Chr2
+  -s [SAMPLES], --samples [SAMPLES]
+                        Samples (Columns) to keep [e.g.: Spp1;Spp3;Spp5
+  -n, --keep-no-coverage
+                        Keep rows containing no coverage
+  -e, --keep-heterozygous
+                        Keep rows hoterozygosity
+```
+It will automatically create an CSV file with all sample names and an merged vcf file.
+
+
 the folder structure should resemble:
 ```bash
-~/introgressionbrowser/data/analysis/reference.fasta
 ~/introgressionbrowser/data/analysis/input/file1.vcf.gz
 ~/introgressionbrowser/data/analysis/input/file2.vcf.gz
 ~/introgressionbrowser/data/analysis/input/file2.vcf.gz
+~/introgressionbrowser/data/analysis/reference.fasta
 ~/introgressionbrowser/data/analysis/analysis.csv
 ```
 
@@ -247,139 +281,149 @@ pythob ibrowser.py data/
 
 
 ```bash
-
     Run gen_makefile.py to create a makefile for your project
       gen_makefile.py -h
-        usage: gen_makefile.py [-h] [-i [INLIST]] [-f [INFASTA]] [-s [SIZE]]
-                               [-p [PROJECT]] [-o [OUTFILE]] [-ec EXCLUDED_CHROMS]
-                               [-ic INCLUDED_CHROMS] [-n] [-m] [-np]
-                               [-t [SUB_THREADS]] [-St [SMART_THREADS]] [-SH] [-SI]
-                               [-SS] [-So [SIMPLIFY_OUTPUT]]
-                               [-Coc [CONCAT_CHROMOSOME]]
-                               [-CoI [CONCAT_IGNORE [CONCAT_IGNORE ...]]]
-                               [-Cos [CONCAT_START]] [-Coe [CONCAT_END]]
-                               [-Cot [CONCAT_THREADS]] [-Cor] [-CoR]
-                               [-CoRm [CONCAT_RILMADS]] [-CoRs [CONCAT_RILMINSIM]]
-                               [-CoRg] [-CoRd] [-Ftt [FASTTREE_THREADS]]
-                               [-Ftb [FASTTREE_BOOTSTRAP]] [-Cle [CLUSTER_EXTENSION]]
-                               [-Clt [CLUSTER_THREADS]] [-Clp] [-Cls] [-Cln] [-Clr]
-                               [-Clc] [-Fic [FILTER_CHROMOSOME]] [-Fig [FILTER_GFF]]
-                               [-FiI [FILTER_IGNORE [FILTER_IGNORE ...]]]
-                               [-Fis [FILTER_START]] [-Fie [FILTER_END]] [-Fik] [-Fin]
-                               [-Fiv] [-Fip FILTER_PROTEIN] [-Dbt DB_READ_THREADS]
+usage: gen_makefile.py [-h] [-i [INLIST]] [-f [INFASTA]] [-s [SIZE]]
+                       [-p [PROJECT]] [-o [OUTFILE]] [-ec EXCLUDED_CHROMS]
+                       [-ic INCLUDED_CHROMS] [-n] [-m] [-np]
+                       [-t [SUB_THREADS]] [-St [SMART_THREADS]] [-SH] [-SI]
+                       [-SS] [-So [SIMPLIFY_OUTPUT]]
+                       [-Coc [CONCAT_CHROMOSOME]]
+                       [-CoI [CONCAT_IGNORE [CONCAT_IGNORE ...]]]
+                       [-Cos [CONCAT_START]] [-Coe [CONCAT_END]]
+                       [-Cot [CONCAT_THREADS]] [-Cor] [-Con [CONCAT_REFNAME]]
+                       [-CoR] [-CoRm [CONCAT_RILMADS]]
+                       [-CoRs [CONCAT_RILMINSIM]] [-CoRg] [-CoRd]
+                       [-Ftt [FASTTREE_THREADS]] [-Ftb [FASTTREE_BOOTSTRAP]]
+                       [-Cle [CLUSTER_EXTENSION]] [-Clt [CLUSTER_THREADS]]
+                       [-Clp] [-Cls] [-Cln] [-Clr] [-Clc]
+                       [-Fic [FILTER_CHROMOSOME]] [-Fig [FILTER_GFF]]
+                       [-FiI [FILTER_IGNORE [FILTER_IGNORE ...]]]
+                       [-Fis [FILTER_START]] [-Fie [FILTER_END]] [-Fik] [-Fin]
+                       [-Fiv] [-Fip FILTER_PROTEIN] [-Dbt DB_READ_THREADS]
 
-        Create makefile to convert files.
+Create makefile to convert files.
 
-        optional arguments:
-          -h, --help            show this help message and exit
-          -i [INLIST], --input [INLIST], --inlist [INLIST]
-                                input tab separated file
-          -f [INFASTA], --fasta [INFASTA], --infasta [INFASTA]
-                                input reference fasta. requires split size
-          -s [SIZE], --size [SIZE]
-                                split size
-          -p [PROJECT], --proj [PROJECT], --project [PROJECT]
-                                project name
-          -o [OUTFILE], --out [OUTFILE], --outfile [OUTFILE]
-                                output name [default: makefile]
-          -ec EXCLUDED_CHROMS, --excluded-chrom EXCLUDED_CHROMS
-                                Do not use the following chromosomes
-          -ic INCLUDED_CHROMS, --included-chrom INCLUDED_CHROMS
-                                Use EXCLUSIVELY these chromosomes
-          -n, --dry, --dry-run  dry-run
-          -m, --merge, --cluster_merge
-                                do merged clustering (resource intensive) [default:
-                                no]
-          -np, --no-pickle      do not generate pickle database [default: no]
-          -t [SUB_THREADS], --sub_threads [SUB_THREADS]
-                                threads of submake to tree building [default: 5]
-          -St [SMART_THREADS], --smart_threads [SMART_THREADS]
-                                threads of submake to tree building [default: 5]
-          -SH, --simplify-include-hetero
-                                Do not simplify heterozygous SNPS
-          -SI, --simplify-include-indel
-                                Do not simplify indel SNPS
-          -SS, --simplify-include-singleton
-                                Do not simplify single SNPS
-          -So [SIMPLIFY_OUTPUT], --simplify-output [SIMPLIFY_OUTPUT]
-                                Simplify output file
-          -Coc [CONCAT_CHROMOSOME], --concat-chrom [CONCAT_CHROMOSOME], --concat-chromosome [CONCAT_CHROMOSOME]
-                                Concat - Chromosome to filter [all]
-          -CoI [CONCAT_IGNORE [CONCAT_IGNORE ...]], --concat-ignore [CONCAT_IGNORE [CONCAT_IGNORE ...]], --concat-skip [CONCAT_IGNORE [CONCAT_IGNORE ...]]
-                                Concat - Chromosomes to skip
-          -Cos [CONCAT_START], --concat-start [CONCAT_START]
-                                Concat - Chromosome start position to filter [0]
-          -Coe [CONCAT_END], --concat-end [CONCAT_END]
-                                Concat - Chromosome end position to filter [-1]
-          -Cot [CONCAT_THREADS], --concat-threads [CONCAT_THREADS]
-                                Concat - Number of threads [num chromosomes]
-          -Cor, --concat-noref  Concat - Do not print reference [default: true]
-          -CoR, --concat-RIL    Concat - RIL mode: false]
-          -CoRm [CONCAT_RILMADS], --concat-RIL-mads [CONCAT_RILMADS]
-                                Concat - RIL percentage of Median Absolute Deviation
-                                to use (smaller = more restrictive): 0.25]
-          -CoRs [CONCAT_RILMINSIM], --concat-RIL-minsim [CONCAT_RILMINSIM]
-                                Concat - RIL percentage of nucleotides identical to
-                                reference to classify as reference: 0.75]
-          -CoRg, --concat-RIL-greedy
-                                Concat - RIL greedy convert nucleotides to either the
-                                reference sequence or the alternative sequence: false]
-          -CoRd, --concat-RIL-delete
-                                Concat - RIL delete invalid sequences: false]
-          -Ftt [FASTTREE_THREADS], --fasttree_threads [FASTTREE_THREADS]
-                                FastTree - number of threads for fasttree
-          -Ftb [FASTTREE_BOOTSTRAP], --fasttree_bootstrap [FASTTREE_BOOTSTRAP]
-                                FastTree - fasttree bootstrap
-          -Cle [CLUSTER_EXTENSION], --cluster-ext [CLUSTER_EXTENSION], --cluster-extension [CLUSTER_EXTENSION]
-                                Cluster - [optional] extension to search. [default:
-                                .matrix]
-          -Clt [CLUSTER_THREADS], --cluster-threads [CLUSTER_THREADS]
-                                Cluster - threads for clustering [default: 5]
-          -Clp, --cluster-no-png
-                                Cluster - do not export cluster png
-          -Cls, --cluster-no-svg
-                                Cluster - do not export cluster svg
-          -Cln, --cluster-no-tree
-                                Cluster - do not export cluster tree. precludes no png
-                                and no svg
-          -Clr, --cluster-no-rows
-                                Cluster - no rows clustering
-          -Clc, --cluster-no-cols
-                                Cluster - no column clustering
-          -Fic [FILTER_CHROMOSOME], --filter-chrom [FILTER_CHROMOSOME], --filter-chromosome [FILTER_CHROMOSOME]
-                                Filter - Chromosome to filter [all]
-          -Fig [FILTER_GFF], --filter-gff [FILTER_GFF]
-                                Filter - Gff Coordinate file
-          -FiI [FILTER_IGNORE [FILTER_IGNORE ...]], --filter-ignore [FILTER_IGNORE [FILTER_IGNORE ...]], --filter-skip [FILTER_IGNORE [FILTER_IGNORE ...]]
-                                Filter - Chromosomes to skip
-          -Fis [FILTER_START], --filter-start [FILTER_START]
-                                Filter - Chromosome start position to filter [0]
-          -Fie [FILTER_END], --filter-end [FILTER_END]
-                                Filter - Chromosome end position to filter [-1]
-          -Fik, --filter-knife  Filter - Export to separate files
-          -Fin, --filter-negative
-                                Filter - Invert gff
-          -Fiv, --filter-verbose
-                                Filter - Verbose
-          -Fip FILTER_PROTEIN, --filter-prot FILTER_PROTEIN, --filter-protein FILTER_PROTEIN
-                                Filter - Input Fasta File to convert to Protein
-          -Dbt DB_READ_THREADS, --db-threads DB_READ_THREADS
-                                Db - Number of threads to read raw files
+optional arguments:
+  -h, --help            show this help message and exit
+  -i [INLIST], --input [INLIST], --inlist [INLIST]
+                        input tab separated file
+  -f [INFASTA], --fasta [INFASTA], --infasta [INFASTA]
+                        input reference fasta. requires split size
+  -s [SIZE], --size [SIZE]
+                        split size
+  -p [PROJECT], --proj [PROJECT], --project [PROJECT]
+                        project name
+  -o [OUTFILE], --out [OUTFILE], --outfile [OUTFILE]
+                        output name [default: makefile]
+  -ec EXCLUDED_CHROMS, --excluded-chrom EXCLUDED_CHROMS
+                        Do not use the following chromosomes
+  -ic INCLUDED_CHROMS, --included-chrom INCLUDED_CHROMS
+                        Use EXCLUSIVELY these chromosomes
+  -n, --dry, --dry-run  dry-run
+  -m, --merge, --cluster_merge
+                        do merged clustering (resource intensive) [default:
+                        no]
+  -np, --no-pickle      do not generate pickle database [default: no]
+  -t [SUB_THREADS], --sub_threads [SUB_THREADS]
+                        threads of submake to tree building [default: 5]
+  -St [SMART_THREADS], --smart_threads [SMART_THREADS]
+                        threads of submake to tree building [default: 5]
+  -SH, --simplify-include-hetero
+                        Do not simplify heterozygous SNPS
+  -SI, --simplify-include-indel
+                        Do not simplify indel SNPS
+  -SS, --simplify-include-singleton
+                        Do not simplify single SNPS
+  -So [SIMPLIFY_OUTPUT], --simplify-output [SIMPLIFY_OUTPUT]
+                        Simplify output file
+  -Coc [CONCAT_CHROMOSOME], --concat-chrom [CONCAT_CHROMOSOME], --concat-chromosome [CONCAT_CHROMOSOME]
+                        Concat - Chromosome to filter [all]
+  -CoI [CONCAT_IGNORE [CONCAT_IGNORE ...]], --concat-ignore [CONCAT_IGNORE [CONCAT_IGNORE ...]], --concat-skip [CONCAT_IGNORE [CONCAT_IGNORE ...]]
+                        Concat - Chromosomes to skip
+  -Cos [CONCAT_START], --concat-start [CONCAT_START]
+                        Concat - Chromosome start position to filter [0]
+  -Coe [CONCAT_END], --concat-end [CONCAT_END]
+                        Concat - Chromosome end position to filter [-1]
+  -Cot [CONCAT_THREADS], --concat-threads [CONCAT_THREADS]
+                        Concat - Number of threads [num chromosomes]
+  -Cor, --concat-noref  Concat - Do not print reference [default: true]
+  -Con [CONCAT_REFNAME], --concat-ref-name [CONCAT_REFNAME]
+                        Concat - Reference name [default: ref]
+  -CoR, --concat-RIL    Concat - RIL mode: false]
+  -CoRm [CONCAT_RILMADS], --concat-RIL-mads [CONCAT_RILMADS]
+                        Concat - RIL percentage of Median Absolute Deviation
+                        to use (smaller = more restrictive): 0.25]
+  -CoRs [CONCAT_RILMINSIM], --concat-RIL-minsim [CONCAT_RILMINSIM]
+                        Concat - RIL percentage of nucleotides identical to
+                        reference to classify as reference: 0.75]
+  -CoRg, --concat-RIL-greedy
+                        Concat - RIL greedy convert nucleotides to either the
+                        reference sequence or the alternative sequence: false]
+  -CoRd, --concat-RIL-delete
+                        Concat - RIL delete invalid sequences: false]
+  -Ftt [FASTTREE_THREADS], --fasttree_threads [FASTTREE_THREADS]
+                        FastTree - number of threads for fasttree
+  -Ftb [FASTTREE_BOOTSTRAP], --fasttree_bootstrap [FASTTREE_BOOTSTRAP]
+                        FastTree - fasttree bootstrap
+  -Cle [CLUSTER_EXTENSION], --cluster-ext [CLUSTER_EXTENSION], --cluster-extension [CLUSTER_EXTENSION]
+                        Cluster - [optional] extension to search. [default:
+                        .matrix]
+  -Clt [CLUSTER_THREADS], --cluster-threads [CLUSTER_THREADS]
+                        Cluster - threads for clustering [default: 5]
+  -Clp, --cluster-no-png
+                        Cluster - do not export cluster png
+  -Cls, --cluster-no-svg
+                        Cluster - do not export cluster svg
+  -Cln, --cluster-no-tree
+                        Cluster - do not export cluster tree. precludes no png
+                        and no svg
+  -Clr, --cluster-no-rows
+                        Cluster - no rows clustering
+  -Clc, --cluster-no-cols
+                        Cluster - no column clustering
+  -Fic [FILTER_CHROMOSOME], --filter-chrom [FILTER_CHROMOSOME], --filter-chromosome [FILTER_CHROMOSOME]
+                        Filter - Chromosome to filter [all]
+  -Fig [FILTER_GFF], --filter-gff [FILTER_GFF]
+                        Filter - Gff Coordinate file
+  -FiI [FILTER_IGNORE [FILTER_IGNORE ...]], --filter-ignore [FILTER_IGNORE [FILTER_IGNORE ...]], --filter-skip [FILTER_IGNORE [FILTER_IGNORE ...]]
+                        Filter - Chromosomes to skip
+  -Fis [FILTER_START], --filter-start [FILTER_START]
+                        Filter - Chromosome start position to filter [0]
+  -Fie [FILTER_END], --filter-end [FILTER_END]
+                        Filter - Chromosome end position to filter [-1]
+  -Fik, --filter-knife  Filter - Export to separate files
+  -Fin, --filter-negative
+                        Filter - Invert gff
+  -Fiv, --filter-verbose
+                        Filter - Verbose
+  -Fip FILTER_PROTEIN, --filter-prot FILTER_PROTEIN, --filter-protein FILTER_PROTEIN
+                        Filter - Input Fasta File to convert to Protein
+  -Dbt DB_READ_THREADS, --db-threads DB_READ_THREADS
+                        Db - Number of threads to read raw files
+```
 
     Run MAKE:
+```
       makefile -f makefile_[project name]
+```
 
     Copy [project name].sqlite to iBrowser/data folder
+```
       cp [project name].sqlite ..
+```
 
     Create [project name].sqlite.nfo with the information about the database:
+```
       #title as shall be shown in the UI
       title=Tomato 60 RIL - 50k
       #custom orders are optional.
       #more than one can be given in separate lines
       custom_order=RIL.customorder
+```
 
     (OPTIONAL) create custom order files:
+```
       #NAME=RIL Single
       ##NAME is the name of this particular ordering as it will appear in the UI
       ##
@@ -406,9 +450,9 @@ pythob ibrowser.py data/
       669
       674
       676
-
-    Reload iBrowser
 ```
+    Reload iBrowser
+
 
 #### Examples
 How to run gen_makefile.py can be found at vcfmerger/gen_makefile.py.examples
