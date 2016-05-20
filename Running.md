@@ -128,7 +128,6 @@ cd ~/introgressionbrowser/
 
 Add vcfmerger folder to PATH:
 ```bash
-
 export PATH=$PWD/vcfmerger:$PATH
 ```
 
@@ -143,27 +142,45 @@ if you don't see your files, there's a mistake in the VM configuration. If you s
 
 ```bash
 ~/introgressionbrowser/
-~/introgressionbrowser/data/
-~/introgressionbrowser/data/analysis/
-~/introgressionbrowser/data/analysis/input/
+~/introgressionbrowser/project_name/
+~/introgressionbrowser/project_name/analysis_name/
+~/introgressionbrowser/project_name/analysis_name/input/
 ```
 
+add your reference fasta file in the inside **analysis_name** folder.
 
-add all your VCF files inside **input** folder. add your reference fasta file in the base folder. create a **TAB** delimited file containing the name of your input files **(\t stands for TAB)**:
+
+
+
+
+**IF YOU HAVE MULTIPLE, SINGLE SAMPLE, VCF FILES:**:
+add all your VCF files inside **input** folder. add your reference fasta file in the base folder. create a **TAB** delimited file containing the name of your input files **(<tab> stands for TAB)**:
 
 ```bash
-1 input/file1.vcf.gz species 1
-1 input/file2.vcf.gz species 2
-1 input/file3.vcf.gz species 3
+1<tab>input/file1.vcf.gz<tab>species 1
+1<tab>input/file2.vcf.gz<tab>species 2
+1<tab>input/file3.vcf.gz<tab>species 3
 ```
+
+the folder structure should resemble:
+
+```bash
+~/introgressionbrowser/project_name/analysis_name/input/file1.vcf.gz
+~/introgressionbrowser/project_name/analysis_name/input/file2.vcf.gz
+~/introgressionbrowser/project_name/analysis_name/input/file2.vcf.gz
+~/introgressionbrowser/project_name/analysis_name/reference.fasta
+~/introgressionbrowser/project_name/analysis_name/analysis.csv
+```
+
 
 **IF YOU HAVE A MULTI-COLUMN VCF FILE AND SINGLE SAMPLE VCF FILES. RUN _split_multicolumn_vcf.py_ ON YOUR FILE**:
-```bash
 
-split_multicolumn_vcf.py multi_VCF.vcf
+```bash
+split_multicolumn_vcf.py multi_VCF.vcf.gz
 ```
 
 it will create a VCF file for each of your samples:
+
 ```bash
 multi_VCFvcf_1_sample1.vcf
 multi_VCFvcf_1_sample2.vcf
@@ -172,18 +189,48 @@ multi_VCFvcf_1_sample4.vcf
 ```
 
 And it will automatically create a list file which you can use directly with iBrowser:
+
 ```bash
 $cat batch_1.vcf.lst
-1 multi_VCFvcf_1_sample1.vcf sample1
-1 multi_VCFvcf_1_sample2.vcf sample2
-1 multi_VCFvcf_1_sample3.vcf sample3
-1 multi_VCFvcf_1_sample4.vcf sample4
+1<tab>multi_VCFvcf_1_sample1.vcf<tab>sample1
+1<tab>multi_VCFvcf_1_sample2.vcf<tab>sample2
+1<tab>multi_VCFvcf_1_sample3.vcf<tab>sample3
+1<tab>multi_VCFvcf_1_sample4.vcf<tab>sample4
+```
+
+the folder structure should resemble:
+
+```bash
+~/introgressionbrowser/project_name/analysis_name/input/file1.vcf.gz
+~/introgressionbrowser/project_name/analysis_name/input/file2.vcf.gz
+~/introgressionbrowser/project_name/analysis_name/input/file2.vcf.gz
+~/introgressionbrowser/project_name/analysis_name/reference.fasta
+~/introgressionbrowser/project_name/analysis_name/batch_1.vcf.lst
 ```
 
 
 
-**IF YOU HAVE ONLY A MULTI-COLUMN VCF FILE RUN _vcfmerger_multicolumn.py_ ON YOUR FILE**:
+
+**IF YOU HAVE ONLY A SINGLE MULTI-COLUMN VCF FILE, CREATE A SAMPLE NAMES FILE AND RUN _vcfmerger_multicolumn.py_ ON YOUR FILE**:
+
+for multi_VCF.vcf.gz
+
 ```
+##fileformat=VCFv4.2
+#CHROM POS ID REF ALT QUAL FILTER INFO FORMAT sample1.bam.vcf.gz sample2.bam.vcf.gz
+```
+
+create a sample_names.csv
+
+```bash
+#sample,name
+sample1.bam.vcf.gz,sample 1
+sample2.bam.vcf.gz,sample 2
+```
+
+run vcfmerger_multicolumn.py
+
+```bash
 usage: vcfmerger_multicolumn.py [-h] -i [INPUT] [-o [OUTPUT]] [-t [TABLE]]
                                 [-k [KEYS]] [-v [TABLE_VS]] [-c [TRANSLATION]]
                                 [-s [SAMPLES]] [-n] [-e]
@@ -212,44 +259,183 @@ optional arguments:
   -e, --keep-heterozygous
                         Keep rows hoterozygosity
 ```
-It will automatically create an CSV file with all sample names and an merged vcf file.
 
+It will automatically create a CSV file with all sample names **and** directly create an merged vcf file.
 
-the folder structure should resemble:
+e.g.:
+
 ```bash
-~/introgressionbrowser/data/analysis/input/file1.vcf.gz
-~/introgressionbrowser/data/analysis/input/file2.vcf.gz
-~/introgressionbrowser/data/analysis/input/file2.vcf.gz
-~/introgressionbrowser/data/analysis/reference.fasta
-~/introgressionbrowser/data/analysis/analysis.csv
+vcfmerger_multicolumn.py --input multi_VCF.vcf.gz --table sample_names.csv --keep-no-coverage
 ```
 
-Now you can run:
+the folder structure should resemble:
 
 ```bash
-gen_makefile.py [PARAMETERS]
+~/introgressionbrowser/project_name/analysis_name/multi_VCF.vcf.gz
+~/introgressionbrowser/project_name/analysis_name/multi_VCF.vcf.gz.list.csv
+~/introgressionbrowser/project_name/analysis_name/multi_VCF.vcf.gz.list.csv.vcf.gz
+~/introgressionbrowser/project_name/analysis_name/multi_VCF.vcf.gz.list.csv.vcf.gz.simplified.vcf.gz
+~/introgressionbrowser/project_name/analysis_name/multi_VCF.vcf.gz.list.csv.vcf.gz.simplified.vcf.gz.filtered.vcf.gz
+~/introgressionbrowser/project_name/analysis_name/reference.fasta
+~/introgressionbrowser/project_name/analysis_name/sample_names.csv
+```
+
+**Now you can generate the makefile:**
+
+```bash
+gen_makefile.py 
+
+usage: gen_makefile.py [-h] [-i [INLIST]] [-f [INFASTA]] [-s [SIZE]]
+                       [-p [PROJECT]] [-o [OUTFILE]] [-ec EXCLUDED_CHROMS]
+                       [-ic INCLUDED_CHROMS] [-n] [-m] [-np]
+                       [-t [SUB_THREADS]] [-St [SMART_THREADS]] [-SH] [-SI]
+                       [-SS] [-So [SIMPLIFY_OUTPUT]]
+                       [-Coc [CONCAT_CHROMOSOME]]
+                       [-CoI [CONCAT_IGNORE [CONCAT_IGNORE ...]]]
+                       [-Cos [CONCAT_START]] [-Coe [CONCAT_END]]
+                       [-Cot [CONCAT_THREADS]] [-Cor] [-Con [CONCAT_REFNAME]]
+                       [-CoR] [-CoRm [CONCAT_RILMADS]]
+                       [-CoRs [CONCAT_RILMINSIM]] [-CoRg] [-CoRd]
+                       [-Ftt [FASTTREE_THREADS]] [-Ftb [FASTTREE_BOOTSTRAP]]
+                       [-Cle [CLUSTER_EXTENSION]] [-Clt [CLUSTER_THREADS]]
+                       [-Clp] [-Cls] [-Cln] [-Clr] [-Clc]
+                       [-Fic [FILTER_CHROMOSOME]] [-Fig [FILTER_GFF]]
+                       [-FiI [FILTER_IGNORE [FILTER_IGNORE ...]]]
+                       [-Fis [FILTER_START]] [-Fie [FILTER_END]] [-Fik] [-Fin]
+                       [-Fiv] [-Fip FILTER_PROTEIN] [-Dbt DB_READ_THREADS]
+
+Create makefile to convert files.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -i [INLIST], --input [INLIST], --inlist [INLIST]
+                        input tab separated file
+  -f [INFASTA], --fasta [INFASTA], --infasta [INFASTA]
+                        input reference fasta. requires split size
+  -s [SIZE], --size [SIZE]
+                        split size
+  -p [PROJECT], --proj [PROJECT], --project [PROJECT]
+                        project name
+  -o [OUTFILE], --out [OUTFILE], --outfile [OUTFILE]
+                        output name [default: makefile]
+  -ec EXCLUDED_CHROMS, --excluded-chrom EXCLUDED_CHROMS
+                        Do not use the following chromosomes
+  -ic INCLUDED_CHROMS, --included-chrom INCLUDED_CHROMS
+                        Use EXCLUSIVELY these chromosomes
+  -n, --dry, --dry-run  dry-run
+  -m, --merge, --cluster_merge
+                        do merged clustering (resource intensive) [default:
+                        no]
+  -np, --no-pickle      do not generate pickle database [default: no]
+  -t [SUB_THREADS], --sub_threads [SUB_THREADS]
+                        threads of submake to tree building [default: 5]
+  -St [SMART_THREADS], --smart_threads [SMART_THREADS]
+                        threads of submake to tree building [default: 5]
+  -SH, --simplify-include-hetero
+                        Do not simplify heterozygous SNPS
+  -SI, --simplify-include-indel
+                        Do not simplify indel SNPS
+  -SS, --simplify-include-singleton
+                        Do not simplify single SNPS
+  -So [SIMPLIFY_OUTPUT], --simplify-output [SIMPLIFY_OUTPUT]
+                        Simplify output file
+  -Coc [CONCAT_CHROMOSOME], --concat-chrom [CONCAT_CHROMOSOME], --concat-chromosome [CONCAT_CHROMOSOME]
+                        Concat - Chromosome to filter [all]
+  -CoI [CONCAT_IGNORE [CONCAT_IGNORE ...]], --concat-ignore [CONCAT_IGNORE [CONCAT_IGNORE ...]], --concat-skip [CONCAT_IGNORE [CONCAT_IGNORE ...]]
+                        Concat - Chromosomes to skip
+  -Cos [CONCAT_START], --concat-start [CONCAT_START]
+                        Concat - Chromosome start position to filter [0]
+  -Coe [CONCAT_END], --concat-end [CONCAT_END]
+                        Concat - Chromosome end position to filter [-1]
+  -Cot [CONCAT_THREADS], --concat-threads [CONCAT_THREADS]
+                        Concat - Number of threads [num chromosomes]
+  -Cor, --concat-noref  Concat - Do not print reference [default: true]
+  -Con [CONCAT_REFNAME], --concat-ref-name [CONCAT_REFNAME]
+                        Concat - Reference name [default: ref]
+  -CoR, --concat-RIL    Concat - RIL mode: false]
+  -CoRm [CONCAT_RILMADS], --concat-RIL-mads [CONCAT_RILMADS]
+                        Concat - RIL percentage of Median Absolute Deviation
+                        to use (smaller = more restrictive): 0.25]
+  -CoRs [CONCAT_RILMINSIM], --concat-RIL-minsim [CONCAT_RILMINSIM]
+                        Concat - RIL percentage of nucleotides identical to
+                        reference to classify as reference: 0.75]
+  -CoRg, --concat-RIL-greedy
+                        Concat - RIL greedy convert nucleotides to either the
+                        reference sequence or the alternative sequence: false]
+  -CoRd, --concat-RIL-delete
+                        Concat - RIL delete invalid sequences: false]
+  -Ftt [FASTTREE_THREADS], --fasttree_threads [FASTTREE_THREADS]
+                        FastTree - number of threads for fasttree
+  -Ftb [FASTTREE_BOOTSTRAP], --fasttree_bootstrap [FASTTREE_BOOTSTRAP]
+                        FastTree - fasttree bootstrap
+  -Cle [CLUSTER_EXTENSION], --cluster-ext [CLUSTER_EXTENSION], --cluster-extension [CLUSTER_EXTENSION]
+                        Cluster - [optional] extension to search. [default:
+                        .matrix]
+  -Clt [CLUSTER_THREADS], --cluster-threads [CLUSTER_THREADS]
+                        Cluster - threads for clustering [default: 5]
+  -Clp, --cluster-no-png
+                        Cluster - do not export cluster png
+  -Cls, --cluster-no-svg
+                        Cluster - do not export cluster svg
+  -Cln, --cluster-no-tree
+                        Cluster - do not export cluster tree. precludes no png
+                        and no svg
+  -Clr, --cluster-no-rows
+                        Cluster - no rows clustering
+  -Clc, --cluster-no-cols
+                        Cluster - no column clustering
+  -Fic [FILTER_CHROMOSOME], --filter-chrom [FILTER_CHROMOSOME], --filter-chromosome [FILTER_CHROMOSOME]
+                        Filter - Chromosome to filter [all]
+  -Fig [FILTER_GFF], --filter-gff [FILTER_GFF]
+                        Filter - Gff Coordinate file
+  -FiI [FILTER_IGNORE [FILTER_IGNORE ...]], --filter-ignore [FILTER_IGNORE [FILTER_IGNORE ...]], --filter-skip [FILTER_IGNORE [FILTER_IGNORE ...]]
+                        Filter - Chromosomes to skip
+  -Fis [FILTER_START], --filter-start [FILTER_START]
+                        Filter - Chromosome start position to filter [0]
+  -Fie [FILTER_END], --filter-end [FILTER_END]
+                        Filter - Chromosome end position to filter [-1]
+  -Fik, --filter-knife  Filter - Export to separate files
+  -Fin, --filter-negative
+                        Filter - Invert gff
+  -Fiv, --filter-verbose
+                        Filter - Verbose
+  -Fip FILTER_PROTEIN, --filter-prot FILTER_PROTEIN, --filter-protein FILTER_PROTEIN
+                        Filter - Input Fasta File to convert to Protein
+  -Dbt DB_READ_THREADS, --db-threads DB_READ_THREADS
+                        Db - Number of threads to read raw files
 ```
 
 This will generate a makefile for you project (follow one of the examples in the manual) To run the analysis:
+
+e.g. For a 50kb fragmentation with 20 threads:
+
+```bash
+gen_makefile.py -i multi_VCF.vcf.gz.list.csv --project run_name --smart_threads 20 --fasttree_threads 20 --merge --fasta reference.fasta --size 50000 --no-pickle --cluster-no-png --cluster-no-svg --no-pickle --cluster_merge
+```
+
+then run make to create the database:
 
 ```bash
 make
 ```
 
+
 It will generate a database output:
 
 ```bash
-~/introgressionbrowser/data/analysis/analysis.sqlite
+~/introgressionbrowser/project_name/analysis_name/run_name.sqlite
 ```
 
 Now create a link to the **data** folder:
 
 ```bash
 cd ~/introgressionbrowser/data
-ln -s analysis/analysis.sqlite .
+ln -s analysis/run_name.sqlite .
 ```
 
-restart ibrowser: If inside a VM, you can restart ibrowser:
+restart ibrowser: 
+
+If inside a VM, you can restart ibrowser by:
 
 ```bash
 ~/introgressionbrowser/restart.sh
@@ -266,7 +452,7 @@ If not inside a VM, you can restart ibrowser:
 ```bash
 cd ~/introgressionbrowser/
 pgrep -f ibrowser.py | xargs kill
-pythob ibrowser.py data/
+python ibrowser.py data/
 ```
 
 
