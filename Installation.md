@@ -32,7 +32,10 @@ The Web User Interface (Web UI) works in **Chrome** 37+ and **Firefox** 33+. The
 
 # Installation
 ## Docker
-for standalone:
+
+### You will need to run docker once to create the config file, edit it and then run again
+
+for standalone, run:
 
 ```bash
 docker run -it --rm \
@@ -42,7 +45,7 @@ docker run -it --rm \
 sauloal/introgressionbrowser ./ibrowser.py data/
 ```
 
-for local copy,run:
+for local copy, run:
 
 ```bash
 git clone git@github.com:sauloal/introgressionbrowser.git
@@ -57,14 +60,16 @@ docker run -it --rm \
 ./ibrowser.py data/
 ```
 
-please notice that data should be added in introgressionbrowser/data
+**please notice that data should be added in introgressionbrowser/data**
 
-please notice that, for security reasons, iBrowser is only available to the local computer. To change that, please edit ```data/config.py```:
+**please notice that, for security reasons, iBrowser is only available to the local computer. To change that or to run inside Docker, please edit ```data/config.py```**:
+
 ```python
 SERVER_IP      = '0.0.0.0'
 ```
 
 If you are not allowed to edit ```data/config.py```, 
+
 ```bash
 docker run -it --rm \
 -v $PWD:/var/www/ibrowser2/ \
@@ -78,7 +83,7 @@ chown $(id -u):$(id -u) data/config.py
 
 Open your browser at http://127.0.0.1:10000
 
-Replace 127.0.0.1 for 0.0.0.0 in the command line if you want others in your network to be able to access your iBrowser instance.
+**Replace 127.0.0.1 for 0.0.0.0 in the command line if you want others in your network to be able to access your iBrowser instance.**
 
 Replace the -it for -d to run in the background
 
