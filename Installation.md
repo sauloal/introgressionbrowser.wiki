@@ -51,11 +51,12 @@ cd introgressionbrowser
 
 docker run -it --rm \
 -v $PWD:/var/www/ibrowser \
--v $PWD/data:/var/www/ibrowser/data \
 -p 127.0.0.1:10000:10000 \
 --name ibrowser \
-sauloal/introgressionbrowser_local ./ibrowser.py data/
+sauloal/introgressionbrowser ./ibrowser.py data/
 ```
+
+please notice that data should be added in introgressionbrowser/data
 
 Open your browser at 127.0.0.1:10000
 
