@@ -50,15 +50,33 @@ git clone git@github.com:sauloal/introgressionbrowser.git
 cd introgressionbrowser
 
 docker run -it --rm \
--v $PWD:/var/www/ibrowser \
+-v $PWD:/var/www/ibrowser2/ \
+-w /var/www/ibrowser2 \
 -p 127.0.0.1:10000:10000 \
---name ibrowser \
-sauloal/introgressionbrowser ./ibrowser.py data/
+--name ibrowser sauloal/introgressionbrowser \
+./ibrowser.py data/
 ```
 
 please notice that data should be added in introgressionbrowser/data
 
-Open your browser at 127.0.0.1:10000
+please notice that, for security reasons, iBrowser is only available to the local computer. To change that, please edit ```data/config.py```:
+```python
+SERVER_IP      = '0.0.0.0'
+```
+
+If you are not allowed to edit ```data/config.py```, 
+```bash
+docker run -it --rm \
+-v $PWD:/var/www/ibrowser2/ \
+-w /var/www/ibrowser2 \
+-p 127.0.0.1:10000:10000 \
+--name ibrowser \
+sauloal/introgressionbrowser \
+chown $(id -u):$(id -u) data/config.py
+```
+
+
+Open your browser at http://127.0.0.1:10000
 
 Replace 127.0.0.1 for 0.0.0.0 in the command line if you want others in your network to be able to access your iBrowser instance.
 
